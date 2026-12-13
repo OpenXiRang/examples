@@ -15,6 +15,6 @@ packages:
   kind: ip
   source:
     path: whisper
-  digest: sha256:0239b121e851fad29ce49fda168d98c8
+  digest: sha256:63cc137023e0088c291b6e57dbf1faa4
   rtl_order:
   - rtl/whisper_core.sv

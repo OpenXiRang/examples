@@ -15,6 +15,6 @@ packages:
   kind: ip
   source:
     path: yolo26n
-  digest: sha256:46cd3e09c73d08c94614ababadf9f997
+  digest: sha256:3b3e5a1ad1e2f36f9aa0bb7d513f8640
   rtl_order:
   - rtl/yolo26n_core.sv

@@ -1,17 +1,59 @@
-# examples
+<div align="center">
 
-OpenXiRang `L6` 参考系统与历史流片样例总仓，采用层级目录完整保留全部 21 颗参考 SoC 与 2610 流片样例的 Git 历史：
+<h1>examples</h1>
 
-## 参考 SoC 目录
+<a href="https://github.com/OpenXiRang/xrspec"><img alt="spec" src="https://img.shields.io/badge/spec-v2.0.0-4C6A92?style=flat-square"></a>
+<img alt="layer" src="https://img.shields.io/badge/layer-L6-2E3440?style=flat-square">
+<a href="LICENSE-MIT"><img alt="MIT" src="https://img.shields.io/badge/MIT-5E81AC?style=flat-square"></a>
+<a href="LICENSE-APACHE"><img alt="Apache-2.0" src="https://img.shields.io/badge/Apache--2.0-6D8CB5?style=flat-square"></a>
+<a href="LICENSE-MULAN"><img alt="MulanPSL-2.0" src="https://img.shields.io/badge/MulanPSL--2.0-8FC6D6?style=flat-square"></a>
 
-- `soc/mcu`：微控制器参考 SoC（已完成纯 `v3` 竖切闭环验证）
-- `soc/mpu`：单核 Sv32 Linux 参考 SoC
-- `soc/smp`：多核对称多处理参考 SoC
-- `soc/amp`：异构大小核参考 SoC
-- `soc/noc`：片上网络参考 SoC
-- `soc/router`：三层路由参考 SoC
-- `soc/switch`：二层交换参考 SoC
+<sub>Assemble · Lock · Simulate — 23 reference SoCs and 2610 shuttle assemblies.</sub>
 
-## 2610 流片归档样例目录
+</div>
 
-- `to2610/amp`、`to2610/gpu`、`to2610/kvc`、`to2610/noc`、`to2610/npu`、`to2610/router`、`to2610/rvv`、`to2610/smp`、`to2610/smt`、`to2610/soc`、`to2610/switch`、`to2610/u2s`、`to2610/whisper`、`to2610/yolo26n`
+<hr>
+
+<h3>Assemblies</h3>
+
+<div align="center">
+<table>
+<tr><th align="center" valign="middle"><small><small>Path</small></small></th><th align="center" valign="middle"><small><small>Package</small></small></th><th align="center" valign="middle"><small><small>Bus</small></small></th><th align="center" valign="middle"><small><small>Summary</small></small></th></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/amp</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-amp</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>A Linux-capable big core with caches and MMU paired with a minimal M-mode RTOS little core, sharing memory, CLINT, PLIC and mailbox.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/mcu</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-mcu</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>A microcontroller class SoC assembled entirely from the catalogue: a core, on chip memory, the timer, and eleven peripherals, with no RTL of its own.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/mpu</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-mpu</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>A core, memory and the interrupt controllers, assembled from the catalogue.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/noc</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-noc</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>Reference SoC assembling rvcore, memory, UART, ainfo, and the OpenXiRang 2x2 Mesh NoC fabric.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/router</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-router</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>Coreless four-port IPv4 router reference SoC assembled from erouter over APB4 with zero hand-written RTL.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/smp</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-smp</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>Two harts sharing one address map, with a mailbox and hardware locks between them.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/switch</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-switch</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>A coreless four-port Ethernet switch assembled from the catalogue and managed over the external APB4 port, with no RTL of its own.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/amp</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-amp</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>An asymmetric big.LITTLE two-core chip for the ECOS 2610 shuttle: a KianV RV32IMA Sv32 Linux big core paired with a compact Hazard3 M-mode RTOS little core, sharing the bus through an arbiter and talking through a page of doorbells.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/gpu</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-gpu</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>A small parallel-compute chip for the ECOS 2610 shuttle: tiny-gpu with four cores of four threads and its program and data memories on chip, loaded and started by a host over SPI.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/kvc</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-kvc</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>A single-core Linux chip for the ECOS 2610 shuttle: the KianV RV32IMA Sv32 SoC with a UART, an SD card port, a network SPI port and an SDRAM port, booting from an external SPI flash.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/noc</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-noc</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>A four-node chip for the ECOS 2610 shuttle: two KianV cores, a Hazard3 and a PicoRV32 with the A extension added by a coprocessor, one on each node of a two-by-two mesh network, each running its own program, exchanging messages through per-node mailboxes and sharing the off-chip flash and SDRAM of the to2610-kvc board.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/npu</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-npu</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>A Linux chip with an on-chip MLP engine for the ECOS 2610 shuttle: the KianV RV32IMA Sv32 SoC of to2610-kvc with the int4 multiply-accumulate engine of TinyQV on its bus, driven from Linux through /dev/npu.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/router</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-router</code></small></small></td><td align="center" valign="middle"><small><small><code>none</code></small></small></td><td align="center" valign="middle"><small><small>A coreless four-port 100 Mbps IPv4 router for the ECOS 2610 shuttle: four RMII PHYs, with the port addresses and a static route table written over SPI by a host.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/rvv</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-rvv</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>RV64 + RVV 1.0 (VLEN=128) Saturn-class vector compute shuttle with AXI4 bridge and MPC-Frame pad ring.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/smp</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-smp</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>A symmetric two-core chip for the ECOS 2610 shuttle: Two-core KianV with numbered harts, both cores entering the same image, and a bus arbiter that keeps AMO read-write pairs together and settles LR/SC reservations across cores.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/smt</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-smt</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>A hyper-threaded chip for the ECOS 2610 shuttle: one KianV core with two sets of architectural state, switching thread between instructions, which software sees as the two harts of to2610-smp.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/soc</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-soc</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>A Linux system chip for the ECOS 2610 shuttle: the KianV RV32IMA Sv32 SoC of to2610-kvc with a window of its address map opened onto a block of peripherals assembled from the catalogue.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/switch</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-switch</code></small></small></td><td align="center" valign="middle"><small><small><code>none</code></small></small></td><td align="center" valign="middle"><small><small>A coreless eight-port 100 Mbps Ethernet switch for the ECOS 2610 shuttle: eight RMII PHYs, forwarding from reset, managed over SPI when a host is there.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/u2s</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-u2s</code></small></small></td><td align="center" valign="middle"><small><small><code>none</code></small></small></td><td align="center" valign="middle"><small><small>Coreless USB 2.0 to SPI bridge assembled declaratively via the XiRang neutral waist with zero hand-written RTL glue.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/whisper</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-whisper</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>MPC-Frame Chinese speech recognition shuttle wrapping the Whisper-Tiny Log-Mel and INT4/INT8 Transformer IP.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>to2610/yolo26n</code></small></small></td><td align="center" valign="middle"><small><small><code>to2610-yolo26n</code></small></small></td><td align="center" valign="middle"><small><small><code>foreign</code></small></small></td><td align="center" valign="middle"><small><small>MPC-Frame inference shuttle wrapping the quantized YOLO26n INT4/INT8 streaming accelerator.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/iot</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-iot</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>Reference IoT SoC reusing L5 xrsubsys alongside rvcore, sram, and i2c.</small></small></td></tr>
+<tr><td align="center" valign="middle"><small><small><code>soc/edge</code></small></small></td><td align="center" valign="middle"><small><small><code>soc-edge</code></small></small></td><td align="center" valign="middle"><small><small><code>apb4</code></small></small></td><td align="center" valign="middle"><small><small>Reference edge control SoC reusing L5 xrsubsys alongside rvcore, sram, pwm, and spi.</small></small></td></tr>
+</table>
+</div>
+
+<h3>Verify</h3>
+
+```console
+$ xirang audit --org
+$ xirang test soc-mcu
+```
+
+<hr>
+
+<h3>License</h3>
+
+Licensed under [MIT](LICENSE-MIT), [Apache-2.0](LICENSE-APACHE), or [MulanPSL-2.0](LICENSE-MULAN).

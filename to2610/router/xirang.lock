@@ -6,7 +6,7 @@ packages:
   kind: library
   source:
     path: amba
-  digest: sha256:6d36ed2efd673ab39a072667cb336910
+  digest: sha256:878de7bbe042343d0ba253c75b83d774
 - name: erouter
   version: 0.1.0
   kind: ip
@@ -42,22 +42,22 @@ packages:
   kind: library
   source:
     path: xrabi
-  digest: sha256:2248537ebbc45e843cd7d623693cc929
+  digest: sha256:8b7e199d802cd8fdf3fc5ad87b25ad74
 - name: xrchan
   version: 0.1.0
   kind: library
   source:
     path: xrchan
-  digest: sha256:9fb7704e6102ac9d7c582b54c020d6a5
+  digest: sha256:9116be8879c974f2f0691df22a10664b
 - name: xrmath
   version: 0.1.0
   kind: library
   source:
     path: xrmath
-  digest: sha256:31b8d5feb02f036293a117712f4b02a6
+  digest: sha256:153ad224a86707709ab8cdc6716ee95f
 - name: xrphy
   version: 0.1.0
   kind: library
   source:
     path: xrphy
-  digest: sha256:5aad0268d0914c1cb61b85256848b049
+  digest: sha256:96f745d09e04324bb3a690ca02bae15f
