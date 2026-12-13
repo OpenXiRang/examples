@@ -1,0 +1,33 @@
+xirang-lock: 1
+top: soc-switch
+packages:
+- name: amba
+  version: 0.1.0
+  kind: library
+  source:
+    path: amba
+  digest: sha256:459a82addcf8b1b91be0fecf505c4fd4
+- name: emac
+  version: 0.1.0
+  kind: ip
+  source:
+    path: emac
+  digest: sha256:5b246ab52d321a1dc52a1489949b38ae
+- name: eswitch
+  version: 0.1.0
+  kind: ip
+  source:
+    path: eswitch
+  digest: sha256:dff2174fc1dd719c709447940a289edf
+- name: hwcore
+  version: 0.1.0
+  kind: library
+  source:
+    path: hwcore
+  digest: sha256:ccf98a0cce9f2e115b20473d4f4b42e0
+- name: soc-switch
+  version: 0.1.0
+  kind: ip
+  source:
+    path: soc-switch
+  digest: sha256:24571b898d5f1260894b2fb7553b0997
