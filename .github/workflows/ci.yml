@@ -34,7 +34,7 @@ jobs:
           git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
           pip install -q pyyaml
           mkdir -p /tmp/ws
-          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p:$PYTHONPATH"; done
+          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           python3 - <<'PY'
           import pathlib, subprocess, yaml
@@ -42,7 +42,10 @@ jobs:
           ws = pathlib.Path("/tmp/ws")
           idx = yaml.safe_load(pathlib.Path("/tmp/xr_index/packages.yaml").read_text())["packages"]
           repos_needed = set()
+          hw_strata = {"L1", "L2", "L3a", "L3b", "L4", "L5", "L6", "X-Target"}
           for name, ent in idx.items():
+              if ent.get("spec") != "2.0" or ent.get("stratum") not in hw_strata:
+                  continue
               r = ent.get("repo")
               if r and r not in ("examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"):
                   repos_needed.add(r)
@@ -51,6 +54,8 @@ jobs:
           for r in sorted(repos_needed):
               subprocess.run(["git", "clone", "--depth=1", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
           for name, ent in idx.items():
+              if ent.get("spec") != "2.0" or ent.get("stratum") not in hw_strata:
+                  continue
               r = ent.get("repo")
               if r in repos_needed:
                   sub = ent.get("subdir", ".")
@@ -66,7 +71,7 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/bsc-install/bin:$PATH"
-          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p:$PYTHONPATH"; done
+          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           cd /tmp/ws
           python3 -m xirang.cli audit --org
