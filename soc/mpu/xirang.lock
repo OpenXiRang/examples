@@ -1,0 +1,63 @@
+xirang-lock: 1
+top: soc-mpu
+packages:
+- name: aclint
+  version: 0.1.0
+  kind: ip
+  source:
+    path: aclint
+  digest: sha256:1f428776290388a70c52babd7ba1529a
+- name: amba
+  version: 0.1.0
+  kind: library
+  source:
+    path: amba
+  digest: sha256:459a82addcf8b1b91be0fecf505c4fd4
+- name: aplic
+  version: 0.1.0
+  kind: ip
+  source:
+    path: aplic
+  digest: sha256:b0016dc52dfdfa6c816a581145e1d5a0
+- name: cache
+  version: 0.1.0
+  kind: ip
+  source:
+    path: cache
+  digest: sha256:554e3ff03d3ec0027f200ce7e2a41c0f
+- name: hwcore
+  version: 0.1.0
+  kind: library
+  source:
+    path: hwcore
+  digest: sha256:ccf98a0cce9f2e115b20473d4f4b42e0
+- name: rvcore
+  version: 0.1.0
+  kind: ip
+  source:
+    path: rvcore
+  digest: sha256:12d07bf8c7d7206271a354c3d60f70df
+- name: rvfi
+  version: 0.1.0
+  kind: library
+  source:
+    path: rvfi
+  digest: sha256:684cea9ed34530f3defd4cefdf650bb6
+- name: soc-mpu
+  version: 0.1.0
+  kind: ip
+  source:
+    path: soc-mpu
+  digest: sha256:5d80d9be94e1c9f58b3f22ae0ae10394
+- name: sram
+  version: 0.1.0
+  kind: ip
+  source:
+    path: sram
+  digest: sha256:346f15cdc21d2ac4c8cf833e92a4bc20
+- name: uart
+  version: 0.1.0
+  kind: ip
+  source:
+    path: uart
+  digest: sha256:dcc0b64c1447b1b51b4822445c3c26a8
