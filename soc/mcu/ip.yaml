@@ -1,8 +1,8 @@
 name: soc-mcu
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 identity:
-  slug: soc-mcu-tapeout
+  slug: soc-mcu-openxirang
   display_name: Microcontroller reference SoC
   category: soc
   maturity: planned
@@ -101,7 +101,9 @@ instances:
     padctl: true
   addr: 268480512
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
   amba: ^0.1
 connect:
 - to: cpu.irq.irq
@@ -112,5 +114,9 @@ connect:
   - 'False'
   - 'False'
 test:
-  # 同步存储改的是总线时序，只有装进 SoC 才看得出对不对
-  axes: [cpu.mul, cpu.smode, mem.words, mem.sync]
+  axes:
+  - cpu.mul
+  - cpu.smode
+  - mem.words
+  - mem.sync
+layer: L6
