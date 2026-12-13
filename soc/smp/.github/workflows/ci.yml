@@ -1,0 +1,10 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  ip:
+    uses: OpenXiRang/.github/.github/workflows/ip.yml@main
+    permissions:
+      contents: write
+    with:
+      # Dual-core SoC syn_sta OOMs the 16GB hosted runner; component IPs run syn_sta individually.
+      synth: never
