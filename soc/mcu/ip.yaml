@@ -1,0 +1,116 @@
+name: soc-mcu
+version: 0.1.0
+spec: '0.3'
+identity:
+  slug: soc-mcu-tapeout
+  display_name: Microcontroller reference SoC
+  category: soc
+  maturity: planned
+  summary: 'A microcontroller class SoC assembled entirely from the catalogue: a core,
+    on chip memory, the timer, and eleven peripherals, with no RTL of its own.'
+bus: apb4
+instances:
+- name: cpu
+  of: rvcore
+  with:
+    mul: true
+    smode: false
+- name: mem
+  of: sram
+  with:
+    words: 256
+  addr: 2147483648
+- name: clint
+  of: aclint
+  with:
+    harts: 1
+    ssip: false
+  addr: 33554432
+- name: gpioa
+  of: gpio
+  with:
+    numPins: 32
+    irq: true
+    bidir: true
+    debounce: true
+  addr: 268435456
+- name: gpiob
+  of: gpio
+  with:
+    numPins: 8
+    irq: false
+    bidir: false
+    debounce: false
+  addr: 268435712
+- name: uart0
+  of: uart
+  with:
+    fifoDepth: 8
+    parity: true
+    flowctrl: false
+  addr: 268439552
+- name: uart1
+  of: uart
+  with:
+    fifoDepth: 4
+    parity: false
+    flowctrl: true
+  addr: 268439808
+- name: timer0
+  of: timer
+  with:
+    channels: 4
+    capture: true
+  addr: 268443648
+- name: pwm0
+  of: pwm
+  with:
+    channels: 4
+    deadtime: true
+  addr: 268447744
+- name: wdt0
+  of: wdt
+  with:
+    width: 32
+    window: true
+  addr: 268451840
+- name: spi0
+  of: spi
+  with:
+    fifoDepth: 8
+    csWidth: 2
+    lines: 4
+  addr: 268455936
+- name: i2c0
+  of: i2c
+  with:
+    fifoDepth: 4
+    slave: false
+  addr: 268460032
+- name: rtc0
+  of: rtc
+  with:
+    alarms: 2
+    alarm: true
+  addr: 268464128
+- name: pinmux0
+  of: pinmux
+  with:
+    pins: 32
+    funcs: 4
+    padctl: true
+  addr: 268480512
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
+connect:
+- to: cpu.irq.irq
+  desc: 这颗没有 plic，外部中断线接地；没有 S 级，SSWI 那根也接地
+  args:
+  - clint.msip[0] == 1
+  - clint.mtip[0] == 1
+  - 'False'
+  - 'False'
+test:
+  # 同步存储改的是总线时序，只有装进 SoC 才看得出对不对
+  axes: [cpu.mul, cpu.smode, mem.words, mem.sync]
