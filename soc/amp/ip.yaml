@@ -1,0 +1,106 @@
+name: soc-amp
+version: 0.1.0
+spec: '0.3'
+identity:
+  slug: soc-amp-tapeout
+  display_name: Heterogeneous big.LITTLE AMP SoC
+  summary: A Linux-capable big core with caches and MMU paired with a minimal M-mode RTOS little core, sharing memory, CLINT, PLIC and mailbox.
+  category: soc
+  maturity: planned
+bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
+  cache: ^0.1
+instances:
+- name: cpu_big
+  of: rvcore
+  with:
+    mul: true
+    amo: true
+    smode: true
+    mmu: true
+    zicbom: true
+    sdtrig: true
+    pma: true
+- name: l1i
+  of: cache
+  with:
+    lines: 8
+    wpl: 4
+    stats: true
+  addr: 268484608
+- name: l1d
+  of: cache
+  with:
+    lines: 8
+    wpl: 4
+    stats: true
+  addr: 268488704
+- name: cpu_rt
+  of: rvcore
+  with:
+    mul: false
+    amo: false
+    smode: false
+    mmu: false
+    rvfi: false
+    imsic: false
+    zicbom: false
+    sdtrig: false
+    pma: false
+- name: mem
+  of: sram
+  with:
+    words: 1024
+    sync: true
+  addr: 2147483648
+- name: uart0
+  of: uart
+  with:
+    fifoDepth: 8
+    parity: false
+    flowctrl: false
+  addr: 268439552
+- name: clint
+  of: aclint
+  with:
+    harts: 2
+    ssip: true
+  addr: 33554432
+- name: plic0
+  of: aplic
+  with:
+    mode: plic
+    sources: 8
+    contexts: 2
+  addr: 201326592
+- name: ipc
+  of: mbox
+  with:
+    harts: 2
+    locks: 32
+    spinlock: true
+  addr: 268472320
+connect:
+- to: cpu_big.irq.irq
+  desc: Big Linux core interrupts from CLINT, PLIC context 0, and SSWI
+  args:
+  - clint.msip[0] == 1
+  - clint.mtip[0] == 1
+  - plic0.eip[0] == 1
+  - clint.setssip[0] == 1
+- to: cpu_rt.irq.irq
+  desc: Little RTOS core M-mode interrupts from CLINT and PLIC context 1
+  args:
+  - clint.msip[1] == 1
+  - clint.mtip[1] == 1
+  - plic0.eip[1] == 1
+  - 'False'
+pipe:
+- manager: cpu_big.imem
+  target: l1i.up
+- manager: cpu_big.dmem
+  target: l1d.up
+test:
+  axes: [l1i.lines, l1d.lines, mem.sync]
