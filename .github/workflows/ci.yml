@@ -33,41 +33,83 @@ jobs:
           git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
           git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
           pip install -q pyyaml
-          mkdir -p /tmp/ws
+          mkdir -p /tmp/ws_org /tmp/ws_ex
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           python3 - <<'PY'
           import pathlib, subprocess, yaml
           ex = pathlib.Path(".").resolve()
-          ws = pathlib.Path("/tmp/ws")
+          ws_org = pathlib.Path("/tmp/ws_org")
+          ws_ex = pathlib.Path("/tmp/ws_ex")
           idx = yaml.safe_load(pathlib.Path("/tmp/xr_index/packages.yaml").read_text())["packages"]
-          repos_needed = set()
           hw_strata = {"L1", "L2", "L3a", "L3b", "L4", "L5", "L6", "X-Target"}
-          for name, ent in idx.items():
-              if ent.get("spec") != "2.0" or ent.get("stratum") not in hw_strata:
-                  continue
-              r = ent.get("repo")
-              if r and r not in ("examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"):
-                  repos_needed.add(r)
+          skip_repos = {"examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"}
+          repos_needed = sorted({
+              ent["repo"]
+              for ent in idx.values()
+              if ent.get("spec") == "2.0" and ent.get("stratum") in hw_strata and ent.get("repo") and ent["repo"] not in skip_repos
+          })
           cloned = pathlib.Path("/tmp/xr_repos")
           cloned.mkdir(parents=True, exist_ok=True)
-          for r in sorted(repos_needed):
+          for r in repos_needed:
               subprocess.run(["git", "clone", "--depth=1", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
-              if (cloned / r / ".gitmodules").is_file():
-                  subprocess.run(["git", "-C", str(cloned / r), "submodule", "update", "--init", "--depth=1"], check=True)
+
+          pkg_info = {}
           for name, ent in idx.items():
               if ent.get("spec") != "2.0" or ent.get("stratum") not in hw_strata:
                   continue
               r = ent.get("repo")
               if r in repos_needed:
                   sub = ent.get("subdir", ".")
-                  src = cloned / r if sub == "." else cloned / r / sub
-                  dst = ws / name
-                  if src.exists() and not dst.exists():
-                      dst.symlink_to(src)
+                  src = cloned / r if sub in (".", "", None) else cloned / r / sub
+                  if src.exists():
+                      pkg_info[name] = (r, src)
+                      dst = ws_org / name
+                      if not dst.exists():
+                          dst.symlink_to(src)
+
+          ex_members = []
           for m in yaml.safe_load((ex / "workspace.yaml").read_text())["members"]:
-              d = yaml.safe_load((ex / m / "ip.yaml").read_text())
-              (ws / d["name"]).symlink_to(ex / m)
+              src = ex / m
+              d = yaml.safe_load((src / "ip.yaml").read_text())
+              name = d["name"]
+              pkg_info[name] = ("examples", src)
+              ex_members.append(name)
+              dst = ws_org / name
+              if not dst.exists():
+                  dst.symlink_to(src)
+
+          queue = list(ex_members)
+          if "pdkics55" in pkg_info:
+              queue.append("pdkics55")
+          closure = set()
+          closure_repos = set()
+          while queue:
+              cur = queue.pop()
+              if cur in closure or cur not in pkg_info:
+                  continue
+              closure.add(cur)
+              r, src = pkg_info[cur]
+              closure_repos.add(r)
+              d = yaml.safe_load((src / "ip.yaml").read_text()) or {}
+              for k in ("deps", "dev_deps", "optional_deps"):
+                  for dep in (d.get(k) or {}).keys():
+                      if dep not in closure:
+                          queue.append(dep)
+              for inst in (d.get("instances") or []):
+                  if isinstance(inst, dict) and inst.get("of") and inst["of"] not in closure:
+                      queue.append(inst["of"])
+
+          for r in sorted(closure_repos):
+              if r != "examples" and (cloned / r / ".gitmodules").is_file():
+                  subprocess.run(["git", "-C", str(cloned / r), "submodule", "update", "--init", "--depth=1"], check=True)
+
+          for name in sorted(closure):
+              _, src = pkg_info[name]
+              dst = ws_ex / name
+              if not dst.exists():
+                  dst.symlink_to(src)
+          print(f"Mounted {len(list(ws_org.iterdir()))} org packages and {len(list(ws_ex.iterdir()))} examples-closure packages")
           PY
       - name: Lint all 21 assemblies, run org DAG audit, and test reference SoCs
         run: |
@@ -75,8 +117,8 @@ jobs:
           export PATH="$HOME/bsc-install/bin:$PATH"
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
-          cd /tmp/ws
-          python3 -m xirang.cli audit --org
+          python3 -m xirang.cli -p /tmp/ws_org audit --org
+          cd /tmp/ws_ex
           for pkg in soc-mcu soc-amp soc-mpu soc-smp soc-noc soc-router soc-switch to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
             python3 -m xirang.cli lint "$pkg"
           done
