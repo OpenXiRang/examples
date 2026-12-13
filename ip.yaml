@@ -1,12 +1,14 @@
 name: miaow
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: verilog
 identity:
-  slug: miaow-tapeout-foreign
+  slug: miaow-openxirang-foreign
   display_name: MIAOW
-  summary: Wisconsin's MIAOW, a compute unit for the AMD Southern Islands ISA, taken as a black box.
+  summary: Wisconsin's MIAOW, a compute unit for the AMD Southern Islands ISA, taken
+    as a black box.
   category: accelerator
   subcategories:
   - gpu
@@ -19,11 +21,15 @@ contract:
     shape: none
     aw: 32
     dw: 32
+socket:
+  kind: accel
+  tier: S
+  iface: MemManager
+  coherent: false
 emit:
 - kind: foreign
   lang: verilog
   top: compute_unit
-  # 宏定义在 *_definitions.v 里，别的文件直接用，要排在最前、并成一个编译单元
   unit: single
   setup: vp
   rtl:
@@ -32,12 +38,13 @@ emit:
   - third_party/miaow/src/verilog/rtl/alu/alu_definitions.v
   - third_party/miaow/src/verilog/rtl/lsu/lsu_definitions.v
   - third_party/miaow/src/verilog/rtl/decode/decode_definitions.v
-  - { glob: "build/vp/*.v", exclude: ["build/vp/tracemon.v"] }
-  # fpga/ 要 Vivado 生成的 block_ram；tracemon/ 是 VCS 的 DirectC，只给仿真
-  - glob: "third_party/miaow/src/verilog/rtl/*/*.v"
+  - glob: build/vp/*.v
     exclude:
-    - "third_party/miaow/src/verilog/rtl/fpga/*"
-    - "third_party/miaow/src/verilog/rtl/tracemon/*"
+    - build/vp/tracemon.v
+  - glob: third_party/miaow/src/verilog/rtl/*/*.v
+    exclude:
+    - third_party/miaow/src/verilog/rtl/fpga/*
+    - third_party/miaow/src/verilog/rtl/tracemon/*
   clock:
     port: clk
   reset:
@@ -93,23 +100,12 @@ emit:
 tasks:
   vp:
     desc: 用上游的 veriperl.pl 把 .vp 展成 .v；同名 .v 已入库的照上游 Makefile 以入库那份为准
-    run: |
-      bash -c '
-      set -e
-      R=$PWD; U=$R/third_party/miaow/src/verilog/rtl; P=$R/third_party/miaow/scripts/veriperl.pl
-      rm -rf build/vp; mkdir -p build/vp; cd build/vp
-      n=0
-      for f in $U/*/*.vp; do
-        b=$(basename $f .vp)
-        [ -e $(dirname $f)/$b.v ] && continue
-        perl $P -i $f -o $b.v
-        # 它在块跑不起来时不报错，只照抄原文：输出不比输入长就是没展开
-        if grep -q "^%%start_veriperl" $f && [ $(wc -l < $b.v) -le $(wc -l < $f) ]; then
-          echo "veriperl 没有展开 $f" >&2; exit 1
-        fi
-        n=$((n+1))
-      done
-      test $n -gt 0'
+    run: "bash -c '\nset -e\nR=$PWD; U=$R/third_party/miaow/src/verilog/rtl; P=$R/third_party/miaow/scripts/veriperl.pl\n\
+      rm -rf build/vp; mkdir -p build/vp; cd build/vp\nn=0\nfor f in $U/*/*.vp; do\n\
+      \  b=$(basename $f .vp)\n  [ -e $(dirname $f)/$b.v ] && continue\n  perl $P\
+      \ -i $f -o $b.v\n  # 它在块跑不起来时不报错，只照抄原文：输出不比输入长就是没展开\n  if grep -q \"^%%start_veriperl\"\
+      \ $f && [ $(wc -l < $b.v) -le $(wc -l < $f) ]; then\n    echo \"veriperl 没有展开\
+      \ $f\" >&2; exit 1\n  fi\n  n=$((n+1))\ndone\ntest $n -gt 0'\n"
 targets:
   foreign:
     driver: foreign
