@@ -119,7 +119,7 @@ jobs:
           export PYTHONPATH
           python3 -m xirang.cli -p /tmp/ws_org audit --org
           cd /tmp/ws_ex
-          for pkg in soc-mcu soc-amp soc-mpu soc-smp soc-noc soc-router soc-switch to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
+          for pkg in soc-mcu soc-amp soc-mpu soc-smp soc-noc soc-router soc-switch soc-iot soc-edge to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
             python3 -m xirang.cli lint "$pkg"
           done
           python3 -m xirang.cli test soc-mcu -o /tmp/mx/soc-mcu
@@ -129,6 +129,8 @@ jobs:
           python3 -m xirang.cli test soc-smp --point Default -o /tmp/mx/soc-smp
           python3 -m xirang.cli test soc-mpu --point Default -o /tmp/mx/soc-mpu
           python3 -m xirang.cli test soc-amp --point Default -o /tmp/mx/soc-amp
+          python3 -m xirang.cli test soc-iot --point Default -o /tmp/mx/soc-iot
+          python3 -m xirang.cli test soc-edge --point Default -o /tmp/mx/soc-edge
 
   examples-os:
     uses: OpenXiRang/.github/.github/workflows/os-matrix.yml@main

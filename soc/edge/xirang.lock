@@ -1,0 +1,93 @@
+xirang-lock: 1
+top: soc-edge
+packages:
+- name: aclint
+  version: 0.1.0
+  kind: ip
+  source:
+    path: aclint
+  digest: sha256:6d1f46df4cc3ecd202d72f8bc09c3bdb
+- name: amba
+  version: 0.1.0
+  kind: library
+  source:
+    path: amba
+  digest: sha256:6d36ed2efd673ab39a072667cb336910
+- name: gpio
+  version: 0.2.0
+  kind: ip
+  source:
+    path: gpio
+  digest: sha256:203716d5ed493d12058420e9743fb519
+- name: pwm
+  version: 0.2.0
+  kind: ip
+  source:
+    path: pwm
+  digest: sha256:c93ea697568acf83f9ea78a73907883b
+- name: rvcore
+  version: 0.1.0
+  kind: ip
+  source:
+    path: rvcore
+  digest: sha256:d4eaeab755fa51e45c19299e6135c547
+- name: soc-edge
+  version: 0.1.0
+  kind: ip
+  source:
+    path: soc-edge
+  digest: sha256:7244cada2fe615df0773cf822e6fba3d
+- name: spi
+  version: 0.1.0
+  kind: ip
+  source:
+    path: spi
+  digest: sha256:71366ce0e15397c0a07899e66cf829df
+- name: sram
+  version: 0.1.0
+  kind: ip
+  source:
+    path: sram
+  digest: sha256:42fc1f782686963a529efa2bd7df5711
+- name: timer
+  version: 0.1.0
+  kind: ip
+  source:
+    path: timer
+  digest: sha256:bb300298e079806aaef9da0366797395
+- name: uart
+  version: 0.1.0
+  kind: ip
+  source:
+    path: uart
+  digest: sha256:e75b305a2f78703a2d553d4abed4bedc
+- name: xbar
+  version: 0.1.0
+  kind: library
+  source:
+    path: xbar
+  digest: sha256:53892dcde0ed1ab599abd91237549e00
+- name: xrabi
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrabi
+  digest: sha256:2248537ebbc45e843cd7d623693cc929
+- name: xrchan
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrchan
+  digest: sha256:9fb7704e6102ac9d7c582b54c020d6a5
+- name: xrmath
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrmath
+  digest: sha256:31b8d5feb02f036293a117712f4b02a6
+- name: xrsubsys
+  version: 0.1.0
+  kind: ip
+  source:
+    path: xrsubsys
+  digest: sha256:4ca05f4cc31474d0f6d6c0026c0b5a6b

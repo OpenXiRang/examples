@@ -1,0 +1,54 @@
+name: soc-edge
+version: 0.1.0
+spec: '2.0'
+layer: L6
+mode: waist
+identity:
+  slug: soc-edge-openxirang
+  display_name: Edge Control Reference SoC (L5 xrsubsys)
+  category: soc
+  maturity: simulated
+  summary: Reference edge control SoC reusing L5 xrsubsys alongside rvcore, sram,
+    pwm, and spi.
+bus: apb4
+instances:
+- name: cpu
+  of: rvcore
+  with:
+    mul: true
+    smode: false
+- name: mem
+  of: sram
+  with:
+    words: 256
+  addr: 2147483648
+- name: plat
+  of: xrsubsys
+  addr: 33554432
+- name: pwm0
+  of: pwm
+  with:
+    channels: 4
+    deadtime: true
+  addr: 268697600
+- name: spi0
+  of: spi
+  with:
+    fifoDepth: 8
+    csWidth: 2
+    lines: 4
+  addr: 268763136
+deps:
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  amba: ^0.1
+  xrsubsys: ^0.1
+  rvcore: ^0.1
+  sram: ^0.1
+  pwm: ^0.2
+  spi: ^0.1
+test:
+  axes:
+  - cpu.mul
+  - mem.words

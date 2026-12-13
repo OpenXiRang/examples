@@ -1,23 +1,25 @@
 xirang-workspace: 1
 members:
-  - soc/amp
-  - soc/mcu
-  - soc/mpu
-  - soc/noc
-  - soc/router
-  - soc/smp
-  - soc/switch
-  - to2610/amp
-  - to2610/gpu
-  - to2610/kvc
-  - to2610/noc
-  - to2610/npu
-  - to2610/router
-  - to2610/rvv
-  - to2610/smp
-  - to2610/smt
-  - to2610/soc
-  - to2610/switch
-  - to2610/u2s
-  - to2610/whisper
-  - to2610/yolo26n
+- soc/amp
+- soc/mcu
+- soc/mpu
+- soc/noc
+- soc/router
+- soc/smp
+- soc/switch
+- to2610/amp
+- to2610/gpu
+- to2610/kvc
+- to2610/noc
+- to2610/npu
+- to2610/router
+- to2610/rvv
+- to2610/smp
+- to2610/smt
+- to2610/soc
+- to2610/switch
+- to2610/u2s
+- to2610/whisper
+- to2610/yolo26n
+- soc/iot
+- soc/edge

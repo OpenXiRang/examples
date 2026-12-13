@@ -1,0 +1,87 @@
+xirang-lock: 1
+top: soc-iot
+packages:
+- name: aclint
+  version: 0.1.0
+  kind: ip
+  source:
+    path: aclint
+  digest: sha256:6d1f46df4cc3ecd202d72f8bc09c3bdb
+- name: amba
+  version: 0.1.0
+  kind: library
+  source:
+    path: amba
+  digest: sha256:6d36ed2efd673ab39a072667cb336910
+- name: gpio
+  version: 0.2.0
+  kind: ip
+  source:
+    path: gpio
+  digest: sha256:203716d5ed493d12058420e9743fb519
+- name: i2c
+  version: 0.1.0
+  kind: ip
+  source:
+    path: i2c
+  digest: sha256:f110ac7c4aec7f59cf9afdca9ac69847
+- name: rvcore
+  version: 0.1.0
+  kind: ip
+  source:
+    path: rvcore
+  digest: sha256:d4eaeab755fa51e45c19299e6135c547
+- name: soc-iot
+  version: 0.1.0
+  kind: ip
+  source:
+    path: soc-iot
+  digest: sha256:61865b29abbf994c002dbf22b47ffe2d
+- name: sram
+  version: 0.1.0
+  kind: ip
+  source:
+    path: sram
+  digest: sha256:42fc1f782686963a529efa2bd7df5711
+- name: timer
+  version: 0.1.0
+  kind: ip
+  source:
+    path: timer
+  digest: sha256:bb300298e079806aaef9da0366797395
+- name: uart
+  version: 0.1.0
+  kind: ip
+  source:
+    path: uart
+  digest: sha256:e75b305a2f78703a2d553d4abed4bedc
+- name: xbar
+  version: 0.1.0
+  kind: library
+  source:
+    path: xbar
+  digest: sha256:53892dcde0ed1ab599abd91237549e00
+- name: xrabi
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrabi
+  digest: sha256:2248537ebbc45e843cd7d623693cc929
+- name: xrchan
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrchan
+  digest: sha256:9fb7704e6102ac9d7c582b54c020d6a5
+- name: xrmath
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrmath
+  digest: sha256:31b8d5feb02f036293a117712f4b02a6
+- name: xrsubsys
+  version: 0.1.0
+  kind: ip
+  source:
+    path: xrsubsys
+  digest: sha256:4ca05f4cc31474d0f6d6c0026c0b5a6b

@@ -1,0 +1,45 @@
+name: soc-iot
+version: 0.1.0
+spec: '2.0'
+layer: L6
+mode: waist
+identity:
+  slug: soc-iot-openxirang
+  display_name: IoT Reference SoC (L5 xrsubsys)
+  category: soc
+  maturity: simulated
+  summary: Reference IoT SoC reusing L5 xrsubsys alongside rvcore, sram, and i2c.
+bus: apb4
+instances:
+- name: cpu
+  of: rvcore
+  with:
+    mul: true
+    smode: false
+- name: mem
+  of: sram
+  with:
+    words: 256
+  addr: 2147483648
+- name: plat
+  of: xrsubsys
+  addr: 33554432
+- name: i2c0
+  of: i2c
+  with:
+    fifoDepth: 4
+    slave: false
+  addr: 268697600
+deps:
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  amba: ^0.1
+  xrsubsys: ^0.1
+  rvcore: ^0.1
+  sram: ^0.1
+  i2c: ^0.1
+test:
+  axes:
+  - cpu.mul
+  - mem.words

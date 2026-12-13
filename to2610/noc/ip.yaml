@@ -140,3 +140,11 @@ targets:
 layer: L6
 dev_deps:
   to2610-kvc: ^0.1
+noc:
+  coherent: true
+  sink_drain: true
+  vc_classes:
+    req: 0
+    probe: 1
+    grant: 2
+    finish: 3
