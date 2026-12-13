@@ -1,0 +1,28 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  manifest:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: 装 xirang 与索引校验
+        run: |
+          git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
+          pip install -q pyyaml
+          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p:$PYTHONPATH"; done
+          export PYTHONPATH
+          python3 - <<'PY'
+          import pathlib, yaml
+          ws = yaml.safe_load(pathlib.Path("workspace.yaml").read_text(encoding="utf-8"))
+          members = ws.get("members") or []
+          assert len(members) == 21, f"expected 21 members, got {len(members)}"
+          for m in members:
+              ipy = pathlib.Path(m) / "ip.yaml"
+              assert ipy.is_file(), f"missing {ipy}"
+              d = yaml.safe_load(ipy.read_text(encoding="utf-8"))
+              assert d.get("name"), f"missing name in {ipy}"
+          print(f"examples 清单校验通过：{len(members)} 个样例目录完好")
+          PY
