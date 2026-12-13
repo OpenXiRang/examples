@@ -1,0 +1,8 @@
+.*
+!.git*
+build/
+*.lock
+!xirang.lock
+*.vcd
+*.fst
+obj_dir/
