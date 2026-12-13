@@ -1,0 +1,142 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dep_refs:
+        description: 依赖取哪个分支（空格分隔的 仓=分支），不写取各仓的默认分支。依赖的提交还没并进它的主分支时，先对着它验一遍
+        default: ''
+jobs:
+  ip:
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      # 整片测试：ran asic 用 sv2v 与 yosys 展平出交付的 .v，测试台跑在 Verilator 上，程序用裸机的 RISC-V GCC 编；
+      # 两份 Linux 镜像先在 QEMU 上过一遍
+      apt: yosys verilator busybox-static gcc-riscv64-unknown-elf qemu-system-riscv
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      # 整片测试把仿真器、两份 Linux 的 Flash 镜像与脚本留给后面的接力
+      keep: build/relay
+  # 在这一颗上起 Linux 的两遍各是一串接力，两串同时跑：每棒跑满四个半小时交断点，走完了余下的棒直接收工
+  linux-1:
+    needs: ip
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      apt: yosys verilator
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      tasks: linux-boot
+      restore: build/relay
+      keep: build/relay
+      stage: linux-1
+  linux-2:
+    needs: linux-1
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      apt: yosys verilator
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      tasks: linux-boot
+      restore: build/relay
+      from: linux-1
+      keep: build/relay
+      stage: linux-2
+  linux-3:
+    needs: linux-2
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      apt: yosys verilator
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      tasks: linux-boot
+      restore: build/relay
+      from: linux-2
+      keep: build/relay
+      stage: linux-3
+  linux-4:
+    needs: linux-3
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      apt: yosys verilator
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      tasks: linux-boot
+      restore: build/relay
+      from: linux-3
+      keep: build/relay
+      stage: linux-4
+  smp-1:
+    needs: ip
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      apt: yosys verilator
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      tasks: linux-smp
+      restore: build/relay
+      keep: build/relay
+      stage: smp-1
+  smp-2:
+    needs: smp-1
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      apt: yosys verilator
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      tasks: linux-smp
+      restore: build/relay
+      from: smp-1
+      keep: build/relay
+      stage: smp-2
+  smp-3:
+    needs: smp-2
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      apt: yosys verilator
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      tasks: linux-smp
+      restore: build/relay
+      from: smp-2
+      keep: build/relay
+      stage: smp-3
+  smp-4:
+    needs: smp-3
+    uses: Tape-Out/.github/.github/workflows/pkg-ci.yml@main
+    permissions:
+      contents: write
+    with:
+      apt: yosys verilator
+      pip: pyyaml
+      sv2v: v0.0.13
+      dep-refs: ${{ inputs.dep_refs }}
+      tasks: linux-smp
+      restore: build/relay
+      from: smp-3
+      keep: build/relay
+      stage: smp-4
