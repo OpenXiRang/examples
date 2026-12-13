@@ -1,0 +1,33 @@
+xirang-lock: 1
+top: soc-router
+packages:
+- name: amba
+  version: 0.1.0
+  kind: library
+  source:
+    path: amba
+  digest: sha256:459a82addcf8b1b91be0fecf505c4fd4
+- name: emac
+  version: 0.1.0
+  kind: ip
+  source:
+    path: emac
+  digest: sha256:5b246ab52d321a1dc52a1489949b38ae
+- name: erouter
+  version: 0.1.0
+  kind: ip
+  source:
+    path: erouter
+  digest: sha256:502abc7277ba53ee65f2a56ba686f90e
+- name: hwcore
+  version: 0.1.0
+  kind: library
+  source:
+    path: hwcore
+  digest: sha256:ccf98a0cce9f2e115b20473d4f4b42e0
+- name: soc-router
+  version: 0.1.0
+  kind: ip
+  source:
+    path: soc-router
+  digest: sha256:6cda4d7e94d758bf7b83a9cd91870975

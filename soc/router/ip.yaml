@@ -1,0 +1,20 @@
+name: soc-router
+version: 0.1.0
+spec: '0.3'
+identity:
+  slug: soc-router-xirang
+  display_name: IPv4 router reference SoC
+  category: soc
+  maturity: simulated
+  summary: Coreless four-port IPv4 router reference SoC assembled from erouter over APB4 with zero hand-written RTL.
+bus: apb4
+instances:
+- name: rt0
+  of: erouter
+  with:
+    ports: 4
+  addr: 0x10000000
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
+  erouter: ^0.1
