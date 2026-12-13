@@ -6,7 +6,7 @@ packages:
   kind: ip
   source:
     path: aclint
-  digest: sha256:6d1f46df4cc3ecd202d72f8bc09c3bdb
+  digest: sha256:2a4b846eb260246c02f749518778c309
 - name: amba
   version: 0.1.0
   kind: library

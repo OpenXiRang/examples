@@ -6,7 +6,7 @@ packages:
   kind: ip
   source:
     path: aclint
-  digest: sha256:d076f2645bd55116b8153f93bcd3af3c
+  digest: sha256:2a4b846eb260246c02f749518778c309
 - name: amba
   version: 0.1.0
   kind: library
@@ -18,19 +18,19 @@ packages:
   kind: ip
   source:
     path: aplic
-  digest: sha256:1c795eb39ff7310a123ddd71f073d669
+  digest: sha256:ac7180ac45b20f442a758ad0643e2503
 - name: mbox
   version: 0.1.0
   kind: ip
   source:
     path: mbox
-  digest: sha256:ba917c6527c69c7a59c7ed8c08eee359
+  digest: sha256:41e5e5a400e93a9c8a98f7d8cb6da724
 - name: rvcore
   version: 0.1.0
   kind: ip
   source:
     path: rvcore
-  digest: sha256:2eb0c4d11d0d69fe591d20a0b93e30d5
+  digest: sha256:d4eaeab755fa51e45c19299e6135c547
 - name: soc-smp
   version: 0.1.0
   kind: ip
@@ -42,19 +42,19 @@ packages:
   kind: ip
   source:
     path: sram
-  digest: sha256:1de007df9897dfdf1263a846073e98b6
+  digest: sha256:42fc1f782686963a529efa2bd7df5711
 - name: uart
   version: 0.1.0
   kind: ip
   source:
     path: uart
-  digest: sha256:e6a2ebfa9690b0bc1a70ea05cb9c8b30
+  digest: sha256:e75b305a2f78703a2d553d4abed4bedc
 - name: xbar
   version: 0.1.0
   kind: library
   source:
     path: xbar
-  digest: sha256:344b5adf83b983e2bb8efd63a0ed22b0
+  digest: sha256:53892dcde0ed1ab599abd91237549e00
 - name: xrabi
   version: 0.1.0
   kind: library

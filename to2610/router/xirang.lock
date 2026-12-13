@@ -12,19 +12,19 @@ packages:
   kind: ip
   source:
     path: erouter
-  digest: sha256:f62b11c26ae69ea7b32a98e07d1e387e
+  digest: sha256:b67924d90d1d9da9f4a0c541dcffcbff
 - name: gpio
   version: 0.2.0
   kind: ip
   source:
     path: gpio
-  digest: sha256:0a3c6183ad9919808dd9e00bdbf38a16
+  digest: sha256:203716d5ed493d12058420e9743fb519
 - name: spis
   version: 0.1.0
   kind: ip
   source:
     path: spis
-  digest: sha256:e863282e3997ac7f79291e7958c14ac3
+  digest: sha256:922c20c4509ad3a9d5f1489a68909863
 - name: to2610-router
   version: 0.1.0
   kind: ip
@@ -36,7 +36,7 @@ packages:
   kind: library
   source:
     path: xbar
-  digest: sha256:344b5adf83b983e2bb8efd63a0ed22b0
+  digest: sha256:53892dcde0ed1ab599abd91237549e00
 - name: xrabi
   version: 0.1.0
   kind: library

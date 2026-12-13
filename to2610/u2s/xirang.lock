@@ -12,7 +12,7 @@ packages:
   kind: ip
   source:
     path: spi
-  digest: sha256:ee33926b4994b075c567822e0013a4eb
+  digest: sha256:71366ce0e15397c0a07899e66cf829df
 - name: to2610-u2s
   version: 0.1.0
   kind: ip
@@ -24,13 +24,13 @@ packages:
   kind: ip
   source:
     path: usb
-  digest: sha256:5a243158abbcab533d25a06868c9d904
+  digest: sha256:bebf3fdc81aff0a1466832f76e6e2696
 - name: xbar
   version: 0.1.0
   kind: library
   source:
     path: xbar
-  digest: sha256:344b5adf83b983e2bb8efd63a0ed22b0
+  digest: sha256:53892dcde0ed1ab599abd91237549e00
 - name: xrabi
   version: 0.1.0
   kind: library
