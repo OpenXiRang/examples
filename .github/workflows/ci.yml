@@ -47,7 +47,7 @@ jobs:
           repos_needed = sorted({
               ent["repo"]
               for ent in idx.values()
-              if ent.get("spec") == "2.0" and ent.get("stratum") in hw_strata and ent.get("repo") and ent["repo"] not in skip_repos
+              if ent.get("spec") == "2.0" and (ent.get("stratum") or ent.get("layer")) in hw_strata and ent.get("repo") and ent["repo"] not in skip_repos
           })
           cloned = pathlib.Path("/tmp/xr_repos")
           cloned.mkdir(parents=True, exist_ok=True)
@@ -56,7 +56,7 @@ jobs:
 
           pkg_info = {}
           for name, ent in idx.items():
-              if ent.get("spec") != "2.0" or ent.get("stratum") not in hw_strata:
+              if ent.get("spec") != "2.0" or (ent.get("stratum") or ent.get("layer")) not in hw_strata:
                   continue
               r = ent.get("repo")
               if r in repos_needed:
