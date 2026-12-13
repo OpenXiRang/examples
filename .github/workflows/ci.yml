@@ -52,7 +52,7 @@ jobs:
           cloned = pathlib.Path("/tmp/xr_repos")
           cloned.mkdir(parents=True, exist_ok=True)
           for r in sorted(repos_needed):
-              subprocess.run(["git", "clone", "--depth=1", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
+              subprocess.run(["git", "clone", "--depth=1", "--recursive", "--shallow-submodules", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
           for name, ent in idx.items():
               if ent.get("spec") != "2.0" or ent.get("stratum") not in hw_strata:
                   continue
