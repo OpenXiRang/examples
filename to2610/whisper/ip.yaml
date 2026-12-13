@@ -1,6 +1,6 @@
 name: to2610-whisper
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: sv
 identity:
@@ -11,7 +11,8 @@ identity:
   - audio
   - npu
   maturity: simulated
-  summary: MPC-Frame Chinese speech recognition shuttle wrapping the Whisper-Tiny Log-Mel and INT4/INT8 Transformer IP.
+  summary: MPC-Frame Chinese speech recognition shuttle wrapping the Whisper-Tiny
+    Log-Mel and INT4/INT8 Transformer IP.
 contract:
   version: 1
   ctrl:
@@ -71,7 +72,10 @@ tasks:
     timeout: 600
 test:
   upstream:
-  - { name: chip, task: chip, timeout: 600 }
+  - name: chip
+    task: chip
+    timeout: 600
 targets:
   foreign:
     driver: foreign
+layer: L6

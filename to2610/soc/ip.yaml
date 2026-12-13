@@ -1,12 +1,14 @@
 name: to2610-soc
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: verilog
 identity:
   slug: to2610-soc
   display_name: Linux system chip with the catalogue's peripherals
-  summary: 'A Linux system chip for the ECOS 2610 shuttle: the KianV RV32IMA Sv32 SoC of to2610-kvc with a window of its address map opened onto a block of peripherals assembled from the catalogue.'
+  summary: 'A Linux system chip for the ECOS 2610 shuttle: the KianV RV32IMA Sv32
+    SoC of to2610-kvc with a window of its address map opened onto a block of peripherals
+    assembled from the catalogue.'
   category: soc
   subcategories:
   - riscv
@@ -20,11 +22,11 @@ contract:
     aw: 32
     dw: 32
 deps:
-  kianv-soc: ^0.1
-  to2610-kvc: ^0.1
-  to2610-router: ^0.1
-  hwcore: ^0.1
-  amba: ^0.1
+  kianv: ^0.1
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  xrmath: ^0.1
   uart: ^0.1
   gpio: ^0.2
   timer: ^0.1
@@ -33,11 +35,12 @@ deps:
   i2c: ^0.1
   spi: ^0.1
   onew: ^0.1
-  i2s: ^0.1
+  audio: ^0.1
   can: ^0.1
   ps2: ^0.1
   rng: ^0.1
-  emac: ^0.1
+  eth: ^0.1
+  xrphy: ^0.1
   pwm: ^0.2
   crc: ^0.1
   serdes: ^0.2
@@ -45,17 +48,15 @@ emit:
 - kind: foreign
   lang: sv
   top: soc_frame
-  # 源码树是拼出来的：上游 SoC 套一个补丁，加息壤装配出来的外设块与本仓的几个模块
   setup: src
   rtl:
   - build/src/chip_core.sv
-  - { glob: "build/src/*.v" }
+  - glob: build/src/*.v
   - build/src/sdram/mt48lc16m16a2_ctrl.v
-  - { glob: "build/src/kianv_harris_edition/*.v" }
+  - glob: build/src/kianv_harris_edition/*.v
   includes:
   - build/src
   - build/src/kianv_harris_edition
-  # 与 to2610-kvc 交付的那一颗同一组取值
   defines:
     SYSTEM_CLK: 50000000
     NUM_ENTRIES_ITLB: 32
@@ -97,15 +98,19 @@ asic:
   frame: mpc
   mhz: 50
   flow: syn_sta
-  # 布线后等价比对在托管机上到六小时的时限也没有结束；布线前的那一道照跑
-  skip: [postRouteLec]
-  # 前 54 位与 to2610-kvc 逐位相同：两颗用同一块底板；余下 12 位是窗后面的外设，排法在 hwsrc/soc_frame.v
+  skip:
+  - postRouteLec
   pads:
-  - { in: bidir_in, out: bidir_out, oe: bidir_oe }
-  - { in: x_in, out: x_out, oe: x_oe }
+  - in: bidir_in
+    out: bidir_out
+    oe: bidir_oe
+  - in: x_in
+    out: x_out
+    oe: x_oe
 tasks:
   src:
-    desc: 拼源码树：上游 KianV SoC 套上 patch/soc.patch，加息壤把 soc-io 装配出来的外设块、serdes 的模块与本仓 hwsrc 里的模块
+    desc: 拼源码树：上游 KianV SoC 套上 patch/soc.patch，加息壤把 soc-io 装配出来的外设块、serdes 的模块与本仓
+      hwsrc 里的模块
     run: bash htest/setup.sh {{dep.kianv-soc}} {{dep.serdes}}
   sdm:
     desc: 数字式 ADC 与 DAC 的单元测试：原样要过，八处埋错每处都要红
@@ -133,19 +138,23 @@ tasks:
     timeout: 19800
   linux-sdcard:
     desc: 同一断点接着跑 to2610-kvc 的 SD 卡一段：认卡、挂载、读文件核 md5、写文件、重挂再读
-    run: env LAYERS=sdcard bash htest/linux-net.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}} {{dep.to2610-router}}
+    run: env LAYERS=sdcard bash htest/linux-net.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
+      {{dep.to2610-router}}
     timeout: 19800
   linux-network:
     desc: 同一断点接着跑 to2610-kvc 的网卡一段：SPI 网卡口上的 W5500 改 MAC、拿地址、ping 测试台里的主机
-    run: env LAYERS=network bash htest/linux-net.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}} {{dep.to2610-router}}
+    run: env LAYERS=network bash htest/linux-net.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
+      {{dep.to2610-router}}
     timeout: 19800
   linux-netjoin:
     desc: 同一断点接着跑 to2610-kvc 的联网一段：网线接上 switch 与 router 的联合仿真，同网段与跨网段 ping
-    run: env LAYERS=netjoin bash htest/linux-net.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}} {{dep.to2610-router}}
+    run: env LAYERS=netjoin bash htest/linux-net.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
+      {{dep.to2610-router}}
     timeout: 19800
   linux-netinet:
     desc: 同一断点接着跑 to2610-kvc 的上网一段：联合仿真的另一头换成宿主机，过路由器 ping、TCP 取文件、查 lab.test、按名字取页面，测试不出托管机
-    run: env LAYERS=netinet bash htest/linux-net.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}} {{dep.to2610-router}}
+    run: env LAYERS=netinet bash htest/linux-net.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
+      {{dep.to2610-router}}
     timeout: 19800
   chip:
     desc: 出流片的 .v，在它上面跑 to2610-kvc 的各段（裸机、riscv-tests、FreeRTOS、Linux）与外设的裸机测试
@@ -153,11 +162,26 @@ tasks:
     timeout: 14400
 test:
   upstream:
-  - { name: sdm, task: sdm, timeout: 900 }
-  - { name: clkctl, task: clkctl, timeout: 3600 }
-  - { name: onchip-scripts, task: onchip-scripts, timeout: 600 }
-  - { name: chip, task: chip, timeout: 14400 }
-  - { name: pin-faults, task: pin-faults, timeout: 9000 }
+  - name: sdm
+    task: sdm
+    timeout: 900
+  - name: clkctl
+    task: clkctl
+    timeout: 3600
+  - name: onchip-scripts
+    task: onchip-scripts
+    timeout: 600
+  - name: chip
+    task: chip
+    timeout: 14400
+  - name: pin-faults
+    task: pin-faults
+    timeout: 9000
 targets:
   foreign:
     driver: foreign
+layer: L6
+dev_deps:
+  to2610-kvc: ^0.1
+  to2610-router: ^0.1
+  amba: ^0.1

@@ -1,28 +1,90 @@
 name: ci
-on: [push, pull_request, workflow_dispatch]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
 jobs:
-  manifest:
+  soc-gate:
     runs-on: ubuntu-26.04
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - name: 装 xirang 与索引校验
+      - name: Cache bsc 2026.01
+        id: bsc-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/bsc-install
+          key: bsc-2026.01-ubuntu-26.04
+      - name: Install bsc 2026.01 if not cached
+        if: steps.bsc-cache.outputs.cache-hit != 'true'
         run: |
+          set -euo pipefail
+          mkdir -p ~/bsc-install
+          curl -fsSL "https://github.com/B-Lang-org/bsc/releases/download/2026.01/bsc-2026.01-ubuntu-26.04.tar.gz" | tar -xz -C ~/bsc-install --strip-components=1
+      - name: Install xirang and mount canonical v3 dependencies from index
+        run: |
+          set -euo pipefail
           git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
+          git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
           pip install -q pyyaml
+          mkdir -p /tmp/ws
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p:$PYTHONPATH"; done
           export PYTHONPATH
           python3 - <<'PY'
-          import pathlib, yaml
-          ws = yaml.safe_load(pathlib.Path("workspace.yaml").read_text(encoding="utf-8"))
-          members = ws.get("members") or []
-          assert len(members) == 21, f"expected 21 members, got {len(members)}"
-          for m in members:
-              ipy = pathlib.Path(m) / "ip.yaml"
-              assert ipy.is_file(), f"missing {ipy}"
-              d = yaml.safe_load(ipy.read_text(encoding="utf-8"))
-              assert d.get("name"), f"missing name in {ipy}"
-          print(f"examples 清单校验通过：{len(members)} 个样例目录完好")
+          import pathlib, subprocess, yaml
+          ex = pathlib.Path(".").resolve()
+          ws = pathlib.Path("/tmp/ws")
+          idx = yaml.safe_load(pathlib.Path("/tmp/xr_index/packages.yaml").read_text())["packages"]
+          repos_needed = set()
+          for name, ent in idx.items():
+              r = ent.get("repo")
+              if r and r not in ("examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"):
+                  repos_needed.add(r)
+          cloned = pathlib.Path("/tmp/xr_repos")
+          cloned.mkdir(parents=True, exist_ok=True)
+          for r in sorted(repos_needed):
+              subprocess.run(["git", "clone", "--depth=1", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
+          for name, ent in idx.items():
+              r = ent.get("repo")
+              if r in repos_needed:
+                  sub = ent.get("subdir", ".")
+                  src = cloned / r if sub == "." else cloned / r / sub
+                  dst = ws / name
+                  if src.exists() and not dst.exists():
+                      dst.symlink_to(src)
+          for m in yaml.safe_load((ex / "workspace.yaml").read_text())["members"]:
+              d = yaml.safe_load((ex / m / "ip.yaml").read_text())
+              (ws / d["name"]).symlink_to(ex / m)
           PY
+      - name: Lint all 21 assemblies, run org DAG audit, and test reference SoCs
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/bsc-install/bin:$PATH"
+          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p:$PYTHONPATH"; done
+          export PYTHONPATH
+          cd /tmp/ws
+          python3 -m xirang.cli audit --org
+          for pkg in soc-mcu soc-amp soc-mpu soc-smp soc-noc soc-router soc-switch to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
+            python3 -m xirang.cli lint "$pkg"
+          done
+          python3 -m xirang.cli test soc-mcu -o /tmp/mx/soc-mcu
+          python3 -m xirang.cli test soc-router -o /tmp/mx/soc-router
+          python3 -m xirang.cli test soc-switch -o /tmp/mx/soc-switch
+          python3 -m xirang.cli test soc-noc -o /tmp/mx/soc-noc
+          python3 -m xirang.cli test soc-smp --point Default -o /tmp/mx/soc-smp
+          python3 -m xirang.cli test soc-mpu --point Default -o /tmp/mx/soc-mpu
+          python3 -m xirang.cli test soc-amp --point Default -o /tmp/mx/soc-amp
+
+  examples-os:
+    uses: OpenXiRang/.github/.github/workflows/os-matrix.yml@main
+    with:
+      profile: "core_rv_a"
+      timeout_minutes: 120
+      idle_timeout_sec: 420
+      max_suite_sec: 3600

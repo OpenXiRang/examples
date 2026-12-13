@@ -1,15 +1,19 @@
 name: soc-amp
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 identity:
-  slug: soc-amp-tapeout
+  slug: soc-amp-openxirang
   display_name: Heterogeneous big.LITTLE AMP SoC
-  summary: A Linux-capable big core with caches and MMU paired with a minimal M-mode RTOS little core, sharing memory, CLINT, PLIC and mailbox.
+  summary: A Linux-capable big core with caches and MMU paired with a minimal M-mode
+    RTOS little core, sharing memory, CLINT, PLIC and mailbox.
   category: soc
   maturity: planned
 bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  xrmath: ^0.1
   amba: ^0.1
   cache: ^0.1
 instances:
@@ -103,4 +107,9 @@ pipe:
 - manager: cpu_big.dmem
   target: l1d.up
 test:
-  axes: [l1i.lines, l1d.lines, mem.sync]
+  axes:
+  - l1i.lines
+  - l1d.lines
+  - mem.sync
+layer: L6
+mode: waist

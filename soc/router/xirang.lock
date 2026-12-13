@@ -6,28 +6,46 @@ packages:
   kind: library
   source:
     path: amba
-  digest: sha256:459a82addcf8b1b91be0fecf505c4fd4
-- name: emac
-  version: 0.1.0
-  kind: ip
-  source:
-    path: emac
-  digest: sha256:5b246ab52d321a1dc52a1489949b38ae
+  digest: sha256:6d36ed2efd673ab39a072667cb336910
 - name: erouter
   version: 0.1.0
   kind: ip
   source:
     path: erouter
-  digest: sha256:502abc7277ba53ee65f2a56ba686f90e
-- name: hwcore
-  version: 0.1.0
-  kind: library
-  source:
-    path: hwcore
-  digest: sha256:ccf98a0cce9f2e115b20473d4f4b42e0
+  digest: sha256:f62b11c26ae69ea7b32a98e07d1e387e
 - name: soc-router
   version: 0.1.0
   kind: ip
   source:
     path: soc-router
-  digest: sha256:6cda4d7e94d758bf7b83a9cd91870975
+  digest: sha256:6ba9e7d54ea58a9d626be67336eccc1b
+- name: xbar
+  version: 0.1.0
+  kind: library
+  source:
+    path: xbar
+  digest: sha256:344b5adf83b983e2bb8efd63a0ed22b0
+- name: xrabi
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrabi
+  digest: sha256:2248537ebbc45e843cd7d623693cc929
+- name: xrchan
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrchan
+  digest: sha256:9fb7704e6102ac9d7c582b54c020d6a5
+- name: xrmath
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrmath
+  digest: sha256:31b8d5feb02f036293a117712f4b02a6
+- name: xrphy
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrphy
+  digest: sha256:5aad0268d0914c1cb61b85256848b049

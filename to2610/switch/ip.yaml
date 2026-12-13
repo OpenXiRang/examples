@@ -1,13 +1,13 @@
 name: to2610-switch
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 identity:
   slug: to2610-switch
   display_name: Eight-port Ethernet switch chip
   category: soc
   maturity: simulated
-  summary: 'A coreless eight-port 100 Mbps Ethernet switch for the ECOS 2610 shuttle: eight
-    RMII PHYs, forwarding from reset, managed over SPI when a host is there.'
+  summary: 'A coreless eight-port 100 Mbps Ethernet switch for the ECOS 2610 shuttle:
+    eight RMII PHYs, forwarding from reset, managed over SPI when a host is there.'
 bus: none
 instances:
 - name: sw0
@@ -16,26 +16,28 @@ instances:
     ports: 8
     macEntries: 16
     vlan: true
-  addr: 0x10000000
+  addr: 268435456
 - name: gpio0
   of: gpio
   with:
     numPins: 6
     irq: false
-  addr: 0x10001000
+  addr: 268439552
 - name: mgmt
   of: spis
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  xrmath: ^0.1
   amba: ^0.1
+  xrphy: ^0.1
 asic:
   top: to2610_switch
   frame: mpc
   mhz: 50
   flow: syn_sta
-  # 默认的 0.4 下详细布线五小时走不完。32 条学习表在 0.25 下违例数不收敛，16 条在 0.25 下剩一处 LVS 违例，0.22 下全干净
   util: 0.22
-  # 每口先发后收：txd[1:0]、tx_en，再 rxd[1:0]、crs_dv、rx_er，七位一组，0 号口从第 0 位起
   pads:
   - sw0_pins_tx_0_*
   - sw0_pins_rx_0_*
@@ -56,9 +58,13 @@ asic:
   - mgmt_pins_sck
   - mgmt_pins_cs_n
   - mgmt_pins_mosi
-  - { out: mgmt_pins_miso, oe: mgmt_pins_miso_oe }
-  - { in: gpio0_pins_gpio_in, out: gpio0_pins_gpio_out, oe: gpio0_pins_gpio_dir }
-  unused: [irqs]
+  - out: mgmt_pins_miso
+    oe: mgmt_pins_miso_oe
+  - in: gpio0_pins_gpio_in
+    out: gpio0_pins_gpio_out
+    oe: gpio0_pins_gpio_dir
+  unused:
+  - irqs
 tasks:
   gate:
     desc: 门级冒烟：布线后的网表配标准单元的功能模型，跑整片测试里的几项；网表与模型由流水线给（GATE_NETLIST、GATE_CELLS）
@@ -69,4 +75,7 @@ tasks:
     run: bash htest/chip.sh {{out}}
 test:
   upstream:
-  - { name: chip, task: chip, timeout: 3600 }
+  - name: chip
+    task: chip
+    timeout: 3600
+layer: L6

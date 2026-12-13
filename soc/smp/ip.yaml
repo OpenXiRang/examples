@@ -1,8 +1,8 @@
 name: soc-smp
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 identity:
-  slug: soc-smp-tapeout
+  slug: soc-smp-openxirang
   display_name: Dual core SoC
   summary: Two harts sharing one address map, with a mailbox and hardware locks between
     them.
@@ -10,7 +10,10 @@ identity:
   maturity: planned
 bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  xrmath: ^0.1
   amba: ^0.1
 instances:
 - name: cpu0
@@ -71,5 +74,10 @@ connect:
   - plic0.eip[1] == 1
   - 'False'
 test:
-  # 两个核配得不一样也要能跑
-  axes: [cpu0.mul, cpu1.mul, mem.words, mem.sync]
+  axes:
+  - cpu0.mul
+  - cpu1.mul
+  - mem.words
+  - mem.sync
+layer: L6
+mode: waist

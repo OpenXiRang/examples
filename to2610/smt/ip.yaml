@@ -1,12 +1,14 @@
 name: to2610-smt
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: verilog
 identity:
   slug: to2610-smt
   display_name: One core, two hardware threads
-  summary: 'A hyper-threaded chip for the ECOS 2610 shuttle: one KianV core with two sets of architectural state, switching thread between instructions, which software sees as the two harts of to2610-smp.'
+  summary: 'A hyper-threaded chip for the ECOS 2610 shuttle: one KianV core with two
+    sets of architectural state, switching thread between instructions, which software
+    sees as the two harts of to2610-smp.'
   category: soc
   subcategories:
   - riscv
@@ -20,24 +22,20 @@ contract:
     aw: 32
     dw: 32
 deps:
-  kianv-soc: ^0.1
-  to2610-kvc: ^0.1
-  to2610-smp: ^0.1
+  kianv: ^0.1
 emit:
 - kind: foreign
   lang: sv
   top: chip_core
-  # 源码树是拼出来的：to2610-amp 拼好的那一份套上本仓的补丁，仲裁换成管预留的那一个
   setup: src
   rtl:
   - build/src/chip_core.sv
-  - { glob: "build/src/*.v" }
+  - glob: build/src/*.v
   - build/src/sdram/mt48lc16m16a2_ctrl.v
-  - { glob: "build/src/kianv_harris_edition/*.v" }
+  - glob: build/src/kianv_harris_edition/*.v
   includes:
   - build/src
   - build/src/kianv_harris_edition
-  # 与 to2610-kvc 交付的那一颗同一组取值
   defines:
     SYSTEM_CLK: 50000000
     NUM_ENTRIES_ITLB: 16
@@ -57,7 +55,6 @@ emit:
     active: low
     sync: false
   ports:
-  # 引脚与 to2610-kvc 逐位相同：上游并成的那条 54 位双向焊盘总线
   - endpoint: pads
     kind: physical
     type: KianvPads
@@ -81,25 +78,34 @@ asic:
   frame: mpc
   mhz: 50
   flow: syn_sta
-  # 引脚与 to2610-kvc 逐位相同，原样占 payload 的 0 到 53 位：kvc、amp、smp、smt 四颗用同一块底板
   pads:
-  - { in: bidir_in, out: bidir_out, oe: bidir_oe }
-  unused: [bidir_cs, bidir_sl, bidir_ie, bidir_pu, bidir_pd]
+  - in: bidir_in
+    out: bidir_out
+    oe: bidir_oe
+  unused:
+  - bidir_cs
+  - bidir_sl
+  - bidir_ie
+  - bidir_pu
+  - bidir_pd
 tasks:
   src:
     desc: 拼源码树：to2610-smp 拼好的那一份套上 patch/smt.patch，两个核加仲裁换成一个核、两个硬件线程
     run: bash htest/setup.sh {{dep.kianv-soc}} {{dep.to2610-smp}}
   chip:
-    desc: 出流片的 .v，在它上面跑 to2610-kvc 的各段（裸机、riscv-tests、引导、FreeRTOS）、两个线程各一遍 riscv-tests、两个线程一起的那一段；两份 Linux 镜像先过 QEMU，在这一颗上起到 shell 的两遍交给接力
+    desc: 出流片的 .v，在它上面跑 to2610-kvc 的各段（裸机、riscv-tests、引导、FreeRTOS）、两个线程各一遍 riscv-tests、两个线程一起的那一段；两份
+      Linux 镜像先过 QEMU，在这一颗上起到 shell 的两遍交给接力
     run: bash htest/chip.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}} {{dep.to2610-smp}}
     timeout: 14400
   linux-boot:
     desc: to2610-kvc 的单核 Linux 从 Flash 起到 shell（1 号线程不放开），接力跑：每一棒从前一棒的断点接着跑满时限，走完了后面的棒直接收工
-    run: bash {{dep.to2610-smp}}/htest/linux-boot.sh {{out}} {{dep.to2610-kvc}} linux build/relay
+    run: bash {{dep.to2610-smp}}/htest/linux-boot.sh {{out}} {{dep.to2610-kvc}} linux
+      build/relay
     timeout: 19800
   linux-smp:
     desc: to2610-smp 的两核 SMP Linux 在两个线程上从 Flash 起到 shell 并跑并发那几句，接力跑
-    run: bash {{dep.to2610-smp}}/htest/linux-boot.sh {{out}} {{dep.to2610-kvc}} smp build/relay
+    run: bash {{dep.to2610-smp}}/htest/linux-boot.sh {{out}} {{dep.to2610-kvc}} smp
+      build/relay
     timeout: 19800
   design-faults:
     desc: 把每个线程一份的某一样改成共用，或把轮转、预留里的一条规矩去掉，重出 .v：管这一处的那一句要红，十二处
@@ -107,8 +113,16 @@ tasks:
     timeout: 7200
 test:
   upstream:
-  - { name: chip, task: chip, timeout: 14400 }
-  - { name: design-faults, task: design-faults, timeout: 7200 }
+  - name: chip
+    task: chip
+    timeout: 14400
+  - name: design-faults
+    task: design-faults
+    timeout: 7200
 targets:
   foreign:
     driver: foreign
+layer: L6
+dev_deps:
+  to2610-kvc: ^0.1
+  to2610-smp: ^0.1

@@ -1,15 +1,18 @@
 name: soc-mpu
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 identity:
-  slug: soc-mpu-tapeout
+  slug: soc-mpu-openxirang
   display_name: Single core SoC with an MMU
   summary: A core, memory and the interrupt controllers, assembled from the catalogue.
   category: soc
   maturity: planned
 bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  xrmath: ^0.1
   amba: ^0.1
   cache: ^0.1
 instances:
@@ -75,5 +78,11 @@ pipe:
   target: l1d.up
   desc: 访存口同理。I 侧 D 侧各一个，与计划里「两个 Server 接 cache」同形
 test:
-  # 缓存行数与同步存储改的是访存时序，只有装进 SoC 才看得出对不对
-  axes: [cpu.mul, cpu.mmu, l1i.lines, l1d.lines, mem.sync]
+  axes:
+  - cpu.mul
+  - cpu.mmu
+  - l1i.lines
+  - l1d.lines
+  - mem.sync
+layer: L6
+mode: waist

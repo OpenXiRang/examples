@@ -1,12 +1,14 @@
 name: to2610-npu
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: verilog
 identity:
   slug: to2610-npu
   display_name: Linux single-core chip with an MLP engine
-  summary: 'A Linux chip with an on-chip MLP engine for the ECOS 2610 shuttle: the KianV RV32IMA Sv32 SoC of to2610-kvc with the int4 multiply-accumulate engine of TinyQV on its bus, driven from Linux through /dev/npu.'
+  summary: 'A Linux chip with an on-chip MLP engine for the ECOS 2610 shuttle: the
+    KianV RV32IMA Sv32 SoC of to2610-kvc with the int4 multiply-accumulate engine
+    of TinyQV on its bus, driven from Linux through /dev/npu.'
   category: soc
   subcategories:
   - riscv
@@ -20,24 +22,21 @@ contract:
     aw: 32
     dw: 32
 deps:
-  kianv-soc: ^0.1
+  kianv: ^0.1
   tinyqv: ^0.1
-  to2610-kvc: ^0.1
 emit:
 - kind: foreign
   lang: sv
   top: chip_core
-  # 源码树是拼出来的：上游 SoC 套一个补丁，加引擎本体与适配模块
   setup: src
   rtl:
   - build/src/chip_core.sv
-  - { glob: "build/src/*.v" }
+  - glob: build/src/*.v
   - build/src/sdram/mt48lc16m16a2_ctrl.v
-  - { glob: "build/src/kianv_harris_edition/*.v" }
+  - glob: build/src/kianv_harris_edition/*.v
   includes:
   - build/src
   - build/src/kianv_harris_edition
-  # 与 to2610-kvc 交付的那一颗同一组取值
   defines:
     SYSTEM_CLK: 50000000
     NUM_ENTRIES_ITLB: 32
@@ -77,10 +76,16 @@ asic:
   frame: mpc
   mhz: 50
   flow: syn_sta
-  # 引脚与 to2610-kvc 逐位相同：两颗用同一块板子
   pads:
-  - { in: bidir_in, out: bidir_out, oe: bidir_oe }
-  unused: [bidir_cs, bidir_sl, bidir_ie, bidir_pu, bidir_pd]
+  - in: bidir_in
+    out: bidir_out
+    oe: bidir_oe
+  unused:
+  - bidir_cs
+  - bidir_sl
+  - bidir_ie
+  - bidir_pu
+  - bidir_pd
 tasks:
   src:
     desc: 拼源码树：上游 KianV SoC 套上 patch/soc.patch，加 TinyQV 仓里的引擎与本仓的适配模块
@@ -94,7 +99,8 @@ tasks:
     run: bash htest/webnn.sh {{out}}
     timeout: 1800
   pocl:
-    desc: 编带 tnpu 设备的 PoCL，经 OpenCL 的内建内核 pocl.dnn.dense.relu.i8 在引擎的 RTL 上跑 MNIST 与随机层，与 soft_fc 逐项比
+    desc: 编带 tnpu 设备的 PoCL，经 OpenCL 的内建内核 pocl.dnn.dense.relu.i8 在引擎的 RTL 上跑 MNIST
+      与随机层，与 soft_fc 逐项比
     run: bash htest/pocl.sh {{out}} {{dep.kianv-soc}} {{dep.tinyqv}}
     timeout: 1800
   pocl-faults:
@@ -103,10 +109,21 @@ tasks:
     timeout: 3600
 test:
   upstream:
-  - { name: chip, task: chip, timeout: 21000 }
-  - { name: webnn, task: webnn, timeout: 1800 }
-  - { name: pocl, task: pocl, timeout: 1800 }
-  - { name: pocl-faults, task: pocl-faults, timeout: 3600 }
+  - name: chip
+    task: chip
+    timeout: 21000
+  - name: webnn
+    task: webnn
+    timeout: 1800
+  - name: pocl
+    task: pocl
+    timeout: 1800
+  - name: pocl-faults
+    task: pocl-faults
+    timeout: 3600
 targets:
   foreign:
     driver: foreign
+layer: L6
+dev_deps:
+  to2610-kvc: ^0.1

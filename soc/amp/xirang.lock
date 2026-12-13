@@ -6,64 +6,76 @@ packages:
   kind: ip
   source:
     path: aclint
-  digest: sha256:1f428776290388a70c52babd7ba1529a
+  digest: sha256:d076f2645bd55116b8153f93bcd3af3c
 - name: amba
   version: 0.1.0
   kind: library
   source:
     path: amba
-  digest: sha256:459a82addcf8b1b91be0fecf505c4fd4
+  digest: sha256:6d36ed2efd673ab39a072667cb336910
 - name: aplic
   version: 0.1.0
   kind: ip
   source:
     path: aplic
-  digest: sha256:b0016dc52dfdfa6c816a581145e1d5a0
+  digest: sha256:1c795eb39ff7310a123ddd71f073d669
 - name: cache
   version: 0.1.0
   kind: ip
   source:
     path: cache
-  digest: sha256:554e3ff03d3ec0027f200ce7e2a41c0f
-- name: hwcore
-  version: 0.1.0
-  kind: library
-  source:
-    path: hwcore
-  digest: sha256:ccf98a0cce9f2e115b20473d4f4b42e0
+  digest: sha256:4b25c440de569c87d4a6f8e96a15fd7b
 - name: mbox
   version: 0.1.0
   kind: ip
   source:
     path: mbox
-  digest: sha256:00bb247ee28c1a75e9fac8be3194531c
+  digest: sha256:ba917c6527c69c7a59c7ed8c08eee359
 - name: rvcore
   version: 0.1.0
   kind: ip
   source:
     path: rvcore
-  digest: sha256:12d07bf8c7d7206271a354c3d60f70df
-- name: rvfi
-  version: 0.1.0
-  kind: library
-  source:
-    path: rvfi
-  digest: sha256:684cea9ed34530f3defd4cefdf650bb6
+  digest: sha256:2eb0c4d11d0d69fe591d20a0b93e30d5
 - name: soc-amp
   version: 0.1.0
   kind: ip
   source:
     path: soc-amp
-  digest: sha256:1107a6d5ebd7006dd971f3605dc066b3
+  digest: sha256:4bdaca8b4052671287a43b1f48e65ff4
 - name: sram
   version: 0.1.0
   kind: ip
   source:
     path: sram
-  digest: sha256:346f15cdc21d2ac4c8cf833e92a4bc20
+  digest: sha256:1de007df9897dfdf1263a846073e98b6
 - name: uart
   version: 0.1.0
   kind: ip
   source:
     path: uart
-  digest: sha256:dcc0b64c1447b1b51b4822445c3c26a8
+  digest: sha256:e6a2ebfa9690b0bc1a70ea05cb9c8b30
+- name: xbar
+  version: 0.1.0
+  kind: library
+  source:
+    path: xbar
+  digest: sha256:344b5adf83b983e2bb8efd63a0ed22b0
+- name: xrabi
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrabi
+  digest: sha256:2248537ebbc45e843cd7d623693cc929
+- name: xrchan
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrchan
+  digest: sha256:9fb7704e6102ac9d7c582b54c020d6a5
+- name: xrmath
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrmath
+  digest: sha256:31b8d5feb02f036293a117712f4b02a6

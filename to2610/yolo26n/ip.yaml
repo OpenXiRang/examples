@@ -1,6 +1,6 @@
 name: to2610-yolo26n
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: sv
 identity:
@@ -11,7 +11,8 @@ identity:
   - vision
   - npu
   maturity: simulated
-  summary: MPC-Frame inference shuttle wrapping the quantized YOLO26n INT4/INT8 streaming accelerator.
+  summary: MPC-Frame inference shuttle wrapping the quantized YOLO26n INT4/INT8 streaming
+    accelerator.
 contract:
   version: 1
   ctrl:
@@ -69,7 +70,10 @@ tasks:
     timeout: 600
 test:
   upstream:
-  - { name: chip, task: chip, timeout: 600 }
+  - name: chip
+    task: chip
+    timeout: 600
 targets:
   foreign:
     driver: foreign
+layer: L6

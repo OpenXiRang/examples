@@ -6,7 +6,7 @@ packages:
   kind: ip
   source:
     path: to2610-whisper
-  digest: sha256:3ec682eb462d5c72c814d3d5d4447675
+  digest: sha256:66d07a10f52eea7bc1bab0ba1b0c8d22
   rtl_order:
   - rtl/to2610_whisper.sv
   - rtl/whisper_core.sv
@@ -15,6 +15,6 @@ packages:
   kind: ip
   source:
     path: whisper
-  digest: sha256:f9f0081ed536b6bbce7484304dc14a48
+  digest: sha256:0239b121e851fad29ce49fda168d98c8
   rtl_order:
   - rtl/whisper_core.sv

@@ -1,12 +1,14 @@
 name: to2610-gpu
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: verilog
 identity:
   slug: to2610-gpu
   display_name: tiny-gpu compute chip
-  summary: 'A small parallel-compute chip for the ECOS 2610 shuttle: tiny-gpu with four cores of four threads and its program and data memories on chip, loaded and started by a host over SPI.'
+  summary: 'A small parallel-compute chip for the ECOS 2610 shuttle: tiny-gpu with
+    four cores of four threads and its program and data memories on chip, loaded and
+    started by a host over SPI.'
   category: soc
   subcategories:
   - gpu
@@ -25,7 +27,6 @@ emit:
 - kind: foreign
   lang: verilog
   top: tgpu_soc
-  # 源码树是拼出来的：tiny-gpu 过 sv2v，加本仓的管理口与两块存储
   setup: src
   rtl:
   - build/src/gpu.v
@@ -76,19 +77,18 @@ asic:
   frame: mpc
   mhz: 50
   flow: syn_sta
-  # 两块触发器存储各被四路读口选，默认的 0.4 下详细布线不收敛（违例降到一万二又涨回两万二）；放宽给走线腾地方
   util: 0.25
-  # 管理口钉在与 to2610-switch、to2610-router 相同的位上，三颗共用一种管理排线
   pads:
-  - { port: sck, at: 56 }
+  - port: sck
+    at: 56
   - cs_n
   - mosi
-  - { out: miso, oe: miso_oe }
+  - out: miso
+    oe: miso_oe
   - done
   - busy
-  # 视频放在 payload 的最低十二位：红三位、绿三位、蓝两位、行同步、场同步、DE、像素钟。
-  # 板上同一组线一路经电阻网络进 VGA，一路进 TFP410 出 HDMI；直接出 TMDS 要 250 MHz 的位钟，Frame 里没有 PLL
-  - { port: vga_r, at: 0 }
+  - port: vga_r
+    at: 0
   - vga_g
   - vga_b
   - vga_hs
@@ -121,11 +121,22 @@ tasks:
     run: bash htest/opengl.sh {{out}}
 test:
   upstream:
-  - { name: chip, task: chip, timeout: 3600 }
-  - { name: opencl, task: opencl, timeout: 3600 }
-  - { name: opencl-faults, task: opencl-faults, timeout: 14400 }
-  - { name: vulkan, task: vulkan, timeout: 3600 }
-  - { name: opengl, task: opengl, timeout: 3600 }
+  - name: chip
+    task: chip
+    timeout: 3600
+  - name: opencl
+    task: opencl
+    timeout: 3600
+  - name: opencl-faults
+    task: opencl-faults
+    timeout: 14400
+  - name: vulkan
+    task: vulkan
+    timeout: 3600
+  - name: opengl
+    task: opengl
+    timeout: 3600
 targets:
   foreign:
     driver: foreign
+layer: L6

@@ -1,6 +1,6 @@
 name: to2610-router
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 identity:
   slug: to2610-router
   display_name: Four-port IPv4 router chip
@@ -18,30 +18,33 @@ instances:
     routes: 16
     mtu: 128
     frames: 3
-  addr: 0x10000000
+  addr: 268435456
 - name: gpio0
   of: gpio
   with:
     numPins: 6
     irq: false
-  addr: 0x10001000
+  addr: 268439552
 - name: mgmt
   of: spis
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  xrmath: ^0.1
   amba: ^0.1
-  to2610-switch: ^0.1
+  xrphy: ^0.1
 asic:
   top: to2610_router
   frame: mpc
   mhz: 50
   flow: syn_sta
-  # 每口三块帧缓冲，单元面积综合出来 25.5 万 µm²，0.25 时核心区超 1 mm²；包缓存同样是触发器搭的
-  # to2610-switch 在 0.4 下详细布线走不完，取 0.3
   util: 0.3
-  # 十三组工艺角在托管机的时限里算不完：只算最慢角配最差寄生、最快角配最好寄生两组
-  signoff: {MAX: [RCworst], MIN: [RCbest]}
-  # 每口先发后收，七位一组，排法同 to2610-switch；管理口与 GPIO 钉在与它相同的位上，两颗共用一种管理排线
+  signoff:
+    MAX:
+    - RCworst
+    MIN:
+    - RCbest
   pads:
   - rt0_pins_tx_0_*
   - rt0_pins_rx_0_*
@@ -51,12 +54,17 @@ asic:
   - rt0_pins_rx_2_*
   - rt0_pins_tx_3_*
   - rt0_pins_rx_3_*
-  - { port: mgmt_pins_sck, at: 56 }
+  - port: mgmt_pins_sck
+    at: 56
   - mgmt_pins_cs_n
   - mgmt_pins_mosi
-  - { out: mgmt_pins_miso, oe: mgmt_pins_miso_oe }
-  - { in: gpio0_pins_gpio_in, out: gpio0_pins_gpio_out, oe: gpio0_pins_gpio_dir }
-  unused: [irqs]
+  - out: mgmt_pins_miso
+    oe: mgmt_pins_miso_oe
+  - in: gpio0_pins_gpio_in
+    out: gpio0_pins_gpio_out
+    oe: gpio0_pins_gpio_dir
+  unused:
+  - irqs
 tasks:
   gate:
     desc: 门级冒烟：布线后的网表配标准单元的功能模型，跑整片测试里的几项；网表与模型由流水线给（GATE_NETLIST、GATE_CELLS）
@@ -74,6 +82,15 @@ tasks:
     timeout: 10800
 test:
   upstream:
-  - { name: chip, task: chip, timeout: 3600 }
-  - { name: net, task: net, timeout: 3600 }
-  - { name: tcp, task: tcp, timeout: 10800 }
+  - name: chip
+    task: chip
+    timeout: 3600
+  - name: net
+    task: net
+    timeout: 3600
+  - name: tcp
+    task: tcp
+    timeout: 10800
+layer: L6
+dev_deps:
+  to2610-switch: ^0.1

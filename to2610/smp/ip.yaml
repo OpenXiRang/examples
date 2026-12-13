@@ -1,12 +1,14 @@
 name: to2610-smp
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: verilog
 identity:
   slug: to2610-smp
   display_name: Two-core symmetric chip
-  summary: 'A symmetric two-core chip for the ECOS 2610 shuttle: Two-core KianV with numbered harts, both cores entering the same image, and a bus arbiter that keeps AMO read-write pairs together and settles LR/SC reservations across cores.'
+  summary: 'A symmetric two-core chip for the ECOS 2610 shuttle: Two-core KianV with
+    numbered harts, both cores entering the same image, and a bus arbiter that keeps
+    AMO read-write pairs together and settles LR/SC reservations across cores.'
   category: soc
   subcategories:
   - riscv
@@ -20,23 +22,20 @@ contract:
     aw: 32
     dw: 32
 deps:
-  kianv-soc: ^0.1
-  to2610-kvc: ^0.1
+  kianv: ^0.1
 emit:
 - kind: foreign
   lang: sv
   top: chip_core
-  # 源码树是拼出来的：to2610-amp 拼好的那一份套上本仓的补丁，仲裁换成管预留的那一个
   setup: src
   rtl:
   - build/src/chip_core.sv
-  - { glob: "build/src/*.v" }
+  - glob: build/src/*.v
   - build/src/sdram/mt48lc16m16a2_ctrl.v
-  - { glob: "build/src/kianv_harris_edition/*.v" }
+  - glob: build/src/kianv_harris_edition/*.v
   includes:
   - build/src
   - build/src/kianv_harris_edition
-  # 与 to2610-kvc 交付的那一颗同一组取值
   defines:
     SYSTEM_CLK: 50000000
     NUM_ENTRIES_ITLB: 32
@@ -56,7 +55,6 @@ emit:
     active: low
     sync: false
   ports:
-  # 引脚与 to2610-kvc 逐位相同：上游并成的那条 54 位双向焊盘总线
   - endpoint: pads
     kind: physical
     type: KianvPads
@@ -79,14 +77,23 @@ asic:
   frame: mpc
   mhz: 50
   flow: syn_sta
-  # 同 to2610-amp：两个核的布线后等价比对在托管机上吃满 16 GB 内存与 10 GB 交换、五小时没有结束；布线前的那一道照跑
-  skip: [postRouteLec]
-  # 时序分析只算两组工艺角：默认的十三组在托管机上六小时算不完
-  signoff: {MAX: [RCworst], MIN: [RCbest]}
-  # 引脚与 to2610-kvc 逐位相同，原样占 payload 的 0 到 53 位：kvc、amp、smp 三颗用同一块底板
+  skip:
+  - postRouteLec
+  signoff:
+    MAX:
+    - RCworst
+    MIN:
+    - RCbest
   pads:
-  - { in: bidir_in, out: bidir_out, oe: bidir_oe }
-  unused: [bidir_cs, bidir_sl, bidir_ie, bidir_pu, bidir_pd]
+  - in: bidir_in
+    out: bidir_out
+    oe: bidir_oe
+  unused:
+  - bidir_cs
+  - bidir_sl
+  - bidir_ie
+  - bidir_pu
+  - bidir_pd
 tasks:
   src:
     desc: 拼源码树：to2610-amp 拼好的那一份套上 patch/smp.patch，仲裁换成本仓 hwsrc 里的那一个
@@ -100,7 +107,8 @@ tasks:
     run: bash htest/arbiter-faults.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
     timeout: 5400
   chip:
-    desc: 出流片的 .v，在它上面跑 to2610-kvc 的各段（裸机、riscv-tests、引导、FreeRTOS），再跑两个核一起的那一段；两份 Linux 镜像先过 QEMU，在这一颗上起到 shell 的两遍交给接力
+    desc: 出流片的 .v，在它上面跑 to2610-kvc 的各段（裸机、riscv-tests、引导、FreeRTOS），再跑两个核一起的那一段；两份
+      Linux 镜像先过 QEMU，在这一颗上起到 shell 的两遍交给接力
     run: bash htest/chip.sh {{out}} {{dep.kianv-soc}} {{dep.to2610-kvc}}
     timeout: 14400
   linux-boot:
@@ -113,9 +121,18 @@ tasks:
     timeout: 19800
 test:
   upstream:
-  - { name: arb, task: arb, timeout: 900 }
-  - { name: chip, task: chip, timeout: 14400 }
-  - { name: arbiter-faults, task: arbiter-faults, timeout: 5400 }
+  - name: arb
+    task: arb
+    timeout: 900
+  - name: chip
+    task: chip
+    timeout: 14400
+  - name: arbiter-faults
+    task: arbiter-faults
+    timeout: 5400
 targets:
   foreign:
     driver: foreign
+layer: L6
+dev_deps:
+  to2610-kvc: ^0.1

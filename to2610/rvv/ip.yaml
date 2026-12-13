@@ -1,6 +1,6 @@
 name: to2610-rvv
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: sv
 identity:
@@ -11,7 +11,8 @@ identity:
   - riscv
   - vector
   maturity: simulated
-  summary: RV64 + RVV 1.0 (VLEN=128) Saturn-class vector compute shuttle with AXI4 bridge and MPC-Frame pad ring.
+  summary: RV64 + RVV 1.0 (VLEN=128) Saturn-class vector compute shuttle with AXI4
+    bridge and MPC-Frame pad ring.
 contract:
   version: 1
   ctrl:
@@ -58,7 +59,10 @@ tasks:
     timeout: 600
 test:
   upstream:
-  - { name: rvv, task: rvv, timeout: 600 }
+  - name: rvv
+    task: rvv
+    timeout: 600
 targets:
   foreign:
     driver: foreign
+layer: L6

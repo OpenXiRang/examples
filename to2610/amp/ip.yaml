@@ -1,12 +1,14 @@
 name: to2610-amp
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
 lang: verilog
 identity:
   slug: to2610-amp
   display_name: Two-core asymmetric chip, Linux beside an RTOS
-  summary: 'An asymmetric big.LITTLE two-core chip for the ECOS 2610 shuttle: a KianV RV32IMA Sv32 Linux big core paired with a compact Hazard3 M-mode RTOS little core, sharing the bus through an arbiter and talking through a page of doorbells.'
+  summary: 'An asymmetric big.LITTLE two-core chip for the ECOS 2610 shuttle: a KianV
+    RV32IMA Sv32 Linux big core paired with a compact Hazard3 M-mode RTOS little core,
+    sharing the bus through an arbiter and talking through a page of doorbells.'
   category: soc
   subcategories:
   - riscv
@@ -20,27 +22,24 @@ contract:
     aw: 32
     dw: 32
 deps:
-  kianv-soc: ^0.1
+  kianv: ^0.1
   hazard3: ^0.1
-  to2610-kvc: ^0.1
 emit:
 - kind: foreign
   lang: sv
   top: chip_core
-  # 源码树是拼出来的：黑盒仓拼好的那一份（to2610-kvc 的那一颗）套上本仓的补丁，加仲裁与核间那一页
   setup: src
   rtl:
   - build/src/chip_core.sv
-  - { glob: "build/src/*.v" }
+  - glob: build/src/*.v
   - build/src/sdram/mt48lc16m16a2_ctrl.v
-  - { glob: "build/src/kianv_harris_edition/*.v" }
-  - { glob: "build/src/hazard3/*.v" }
-  - { glob: "build/src/hazard3/arith/*.v" }
+  - glob: build/src/kianv_harris_edition/*.v
+  - glob: build/src/hazard3/*.v
+  - glob: build/src/hazard3/arith/*.v
   includes:
   - build/src
   - build/src/kianv_harris_edition
   - build/src/hazard3
-  # 与 to2610-kvc 交付的那一颗同一组取值
   defines:
     SYSTEM_CLK: 50000000
     NUM_ENTRIES_ITLB: 32
@@ -60,7 +59,6 @@ emit:
     active: low
     sync: false
   ports:
-  # 引脚与 to2610-kvc 逐位相同：上游并成的那条 54 位双向焊盘总线
   - endpoint: pads
     kind: physical
     type: KianvPads
@@ -82,12 +80,18 @@ asic:
   frame: mpc
   mhz: 50
   flow: syn_sta
-  # 两个核的布线后等价比对在托管机上吃满 16 GB 内存与 10 GB 交换、五小时没有结束；布线前的那一道照跑
-  skip: [postRouteLec]
-  # 引脚与 to2610-kvc 逐位相同，原样占 payload 的 0 到 53 位：两颗用同一块底板
+  skip:
+  - postRouteLec
   pads:
-  - { in: bidir_in, out: bidir_out, oe: bidir_oe }
-  unused: [bidir_cs, bidir_sl, bidir_ie, bidir_pu, bidir_pd]
+  - in: bidir_in
+    out: bidir_out
+    oe: bidir_oe
+  unused:
+  - bidir_cs
+  - bidir_sl
+  - bidir_ie
+  - bidir_pu
+  - bidir_pd
 tasks:
   src:
     desc: 拼源码树：黑盒仓拼好的那一份套上 patch/amp.patch，加本仓 hwsrc 里的仲裁与核间那一页
@@ -98,7 +102,12 @@ tasks:
     timeout: 14400
 test:
   upstream:
-  - { name: chip, task: chip, timeout: 14400 }
+  - name: chip
+    task: chip
+    timeout: 14400
 targets:
   foreign:
     driver: foreign
+layer: L6
+dev_deps:
+  to2610-kvc: ^0.1

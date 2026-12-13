@@ -120,3 +120,4 @@ test:
   - mem.words
   - mem.sync
 layer: L6
+mode: waist
