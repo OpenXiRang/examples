@@ -12,7 +12,7 @@ packages:
   kind: ip
   source:
     path: spi
-  digest: sha256:71366ce0e15397c0a07899e66cf829df
+  digest: sha256:2af869ea2d808eb719032c1eadf7de26
 - name: to2610-u2s
   version: 0.1.0
   kind: ip

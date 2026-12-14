@@ -60,7 +60,7 @@ packages:
   kind: ip
   source:
     path: spi
-  digest: sha256:71366ce0e15397c0a07899e66cf829df
+  digest: sha256:2af869ea2d808eb719032c1eadf7de26
 - name: sram
   version: 0.1.0
   kind: ip
@@ -78,7 +78,7 @@ packages:
   kind: ip
   source:
     path: uart
-  digest: sha256:e75b305a2f78703a2d553d4abed4bedc
+  digest: sha256:dee2849d1137fe4255fc79bae9815987
 - name: wdt
   version: 0.1.0
   kind: ip
