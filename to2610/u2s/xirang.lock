@@ -24,7 +24,7 @@ packages:
   kind: ip
   source:
     path: usb
-  digest: sha256:bebf3fdc81aff0a1466832f76e6e2696
+  digest: sha256:dddc825292edc0dbcdce169336786562
 - name: xbar
   version: 0.1.0
   kind: library

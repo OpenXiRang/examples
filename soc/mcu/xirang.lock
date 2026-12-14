@@ -30,7 +30,7 @@ packages:
   kind: ip
   source:
     path: pinmux
-  digest: sha256:485b210599441afd4b5477720a33770e
+  digest: sha256:2cf8b8800b848f350b9e1da93062b5d7
 - name: pwm
   version: 0.2.0
   kind: ip
@@ -42,7 +42,7 @@ packages:
   kind: ip
   source:
     path: rtc
-  digest: sha256:ec19e9446a36f94db6c53597381ab27d
+  digest: sha256:7c7591d0b2a99ca211a517064c5abf2a
 - name: rvcore
   version: 0.1.0
   kind: ip
