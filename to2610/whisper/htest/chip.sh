@@ -6,7 +6,9 @@ rm -rf "$O"
 mkdir -p "$O"
 
 W_DIR="../whisper"
-[ -d "$W_DIR" ] || W_DIR="/tmp/ws/whisper"
+[ -f "$W_DIR/sw/whisper_quant.py" ] || W_DIR="/tmp/ws_ex/whisper"
+[ -f "$W_DIR/sw/whisper_quant.py" ] || W_DIR="/tmp/ws/whisper"
+[ -f "$W_DIR/sw/whisper_quant.py" ] || W_DIR="$HOME/xr/repos/whisper"
 python3 "$W_DIR/sw/whisper_quant.py" --out "$O" --bits 8
 verilator --binary --assert -Wall -Wno-DECLFILENAME   -Mdir "$O/obj" --top-module chip_tb   "$W_DIR/rtl/whisper_core.sv" rtl/to2610_whisper.sv htest/chip_tb.sv
 (cd "$O" && ./obj/Vchip_tb) | tee "$O/chip.log"

@@ -8,7 +8,7 @@ module rvv_tb;
   logic [31:0] ext_rdata;
   logic done_o, err_o, uart_tx_o;
 
-  always #5 clk <= ~clk;
+  always #5 clk = ~clk;
 
   to2610_rvv dut (.*);
 

@@ -6,7 +6,9 @@ rm -rf "$O"
 mkdir -p "$O"
 
 YOLO_DIR="../yolo26n"
-[ -d "$YOLO_DIR" ] || YOLO_DIR="/tmp/ws/yolo26n"
+[ -f "$YOLO_DIR/sw/quantize.py" ] || YOLO_DIR="/tmp/ws_ex/yolo26n"
+[ -f "$YOLO_DIR/sw/quantize.py" ] || YOLO_DIR="/tmp/ws/yolo26n"
+[ -f "$YOLO_DIR/sw/quantize.py" ] || YOLO_DIR="$HOME/xr/repos/yolo26n"
 python3 "$YOLO_DIR/sw/quantize.py" --out "$O" --bits 8
 verilator --binary --assert -Wall -Wno-DECLFILENAME   -Mdir "$O/obj" --top-module chip_tb   "$YOLO_DIR/rtl/yolo26n_core.sv" rtl/to2610_yolo26n.sv htest/chip_tb.sv
 (cd "$O" && ./obj/Vchip_tb) | tee "$O/chip.log"

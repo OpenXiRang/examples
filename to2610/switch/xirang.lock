@@ -18,7 +18,7 @@ packages:
   kind: ip
   source:
     path: gpio
-  digest: sha256:203716d5ed493d12058420e9743fb519
+  digest: sha256:090551ea909a7062cb9eecad8787a047
 - name: spis
   version: 0.1.0
   kind: ip

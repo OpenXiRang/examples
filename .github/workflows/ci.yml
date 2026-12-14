@@ -30,6 +30,8 @@ jobs:
       - name: Install xirang and mount canonical v3 dependencies from index
         run: |
           set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq verilator iverilog
           git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
           git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
           pip install -q pyyaml
@@ -132,6 +134,9 @@ jobs:
           python3 -m xirang.cli test soc-amp --point Default -o /tmp/mx/soc-amp
           python3 -m xirang.cli test soc-iot --point Default -o /tmp/mx/soc-iot
           python3 -m xirang.cli test soc-edge --point Default -o /tmp/mx/soc-edge
+          python3 -m xirang.cli test to2610-rvv -o /tmp/mx/to2610-rvv
+          python3 -m xirang.cli test to2610-whisper -o /tmp/mx/to2610-whisper
+          python3 -m xirang.cli test to2610-yolo26n -o /tmp/mx/to2610-yolo26n
 
   examples-os:
     uses: OpenXiRang/.github/.github/workflows/os-matrix.yml@main
