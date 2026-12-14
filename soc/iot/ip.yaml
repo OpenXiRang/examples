@@ -43,3 +43,11 @@ test:
   axes:
   - cpu.mul
   - mem.words
+connect:
+- to: cpu.irq.irq
+  desc: 无 PLIC，接入 plat_clint0 MSIP/MTIP
+  args:
+  - plat_clint0.msip[0] == 1
+  - plat_clint0.mtip[0] == 1
+  - 'False'
+  - 'False'
