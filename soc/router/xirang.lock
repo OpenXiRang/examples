@@ -12,7 +12,7 @@ packages:
   kind: ip
   source:
     path: erouter
-  digest: sha256:b67924d90d1d9da9f4a0c541dcffcbff
+  digest: sha256:9ffa75a9f771a2e43e3a6f4e73b849b2
 - name: soc-router
   version: 0.1.0
   kind: ip

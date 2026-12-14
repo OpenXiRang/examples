@@ -12,7 +12,7 @@ packages:
   kind: ip
   source:
     path: eswitch
-  digest: sha256:d497819c3f287b9ace50b5f6561a0088
+  digest: sha256:8a08af978b8bc5855645b0574471892b
 - name: gpio
   version: 0.2.0
   kind: ip
@@ -24,7 +24,7 @@ packages:
   kind: ip
   source:
     path: spis
-  digest: sha256:922c20c4509ad3a9d5f1489a68909863
+  digest: sha256:8cf9b20015fa5dba40bbaaf05cc3587d
 - name: to2610-switch
   version: 0.1.0
   kind: ip

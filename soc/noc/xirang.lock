@@ -6,7 +6,7 @@ packages:
   kind: ip
   source:
     path: ainfo
-  digest: sha256:5102aa100b73d96f97779568c69e8e1d
+  digest: sha256:e0b9e94c2ac24fc8d5ee1bef031870cb
 - name: amba
   version: 0.1.0
   kind: library

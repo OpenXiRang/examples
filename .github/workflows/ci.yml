@@ -113,7 +113,7 @@ jobs:
                   dst.symlink_to(src)
           print(f"Mounted {len(list(ws_org.iterdir()))} org packages and {len(list(ws_ex.iterdir()))} examples-closure packages")
           PY
-      - name: Lint all 21 assemblies, run org DAG audit, and test reference SoCs
+      - name: Lint all 23 assemblies, run org DAG audit, and test reference SoCs
         run: |
           set -euo pipefail
           export PATH="$HOME/bsc-install/bin:$PATH"

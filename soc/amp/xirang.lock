@@ -30,7 +30,7 @@ packages:
   kind: ip
   source:
     path: mbox
-  digest: sha256:41e5e5a400e93a9c8a98f7d8cb6da724
+  digest: sha256:0d9e1852b7ab59ad48a621aabfc0c813
 - name: rvcore
   version: 0.1.0
   kind: ip
