@@ -27,6 +27,20 @@ jobs:
           set -euo pipefail
           mkdir -p ~/bsc-install
           curl -fsSL "https://github.com/B-Lang-org/bsc/releases/download/2026.01/bsc-2026.01-ubuntu-26.04.tar.gz" | tar -xz -C ~/bsc-install --strip-components=1
+      - name: Cache oss-cad-suite (yosys)
+        id: oss-cad-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/tools/oss-cad-suite
+          key: oss-cad-suite-20261208-${{ runner.os }}
+      - name: Install oss-cad-suite if not cached
+        if: steps.oss-cad-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/tools
+          curl -fsSL -o /tmp/oss-cad-suite.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-08/oss-cad-suite-linux-x64-20261208.tgz
+          tar -xzf /tmp/oss-cad-suite.tgz -C ~/tools
+          rm -f /tmp/oss-cad-suite.tgz
       - name: Install xirang and mount canonical v3 dependencies from index
         run: |
           set -euo pipefail
@@ -34,7 +48,7 @@ jobs:
           sudo apt-get install -y -qq verilator iverilog
           git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
           git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
-          pip install -q pyyaml yowasp-yosys
+          pip install -q pyyaml
           mkdir -p /tmp/ws_org /tmp/ws_ex
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
@@ -116,7 +130,7 @@ jobs:
       - name: Lint all 23 assemblies, run org DAG audit, and test reference SoCs
         run: |
           set -euo pipefail
-          export PATH="$HOME/bsc-install/bin:$PATH"
+          export PATH="$HOME/bsc-install/bin:$HOME/tools/oss-cad-suite/bin:$PATH"
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           python3 -m xirang.cli -p /tmp/ws_org audit --org
