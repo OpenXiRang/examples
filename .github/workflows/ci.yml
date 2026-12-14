@@ -34,7 +34,7 @@ jobs:
           sudo apt-get install -y -qq verilator iverilog
           git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
           git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
-          pip install -q pyyaml
+          pip install -q pyyaml yowasp-yosys
           mkdir -p /tmp/ws_org /tmp/ws_ex
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
