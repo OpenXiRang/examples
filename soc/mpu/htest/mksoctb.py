@@ -20,7 +20,7 @@ SRC = [
     "  sw   t0, 0x7F0(a0)",
     "  csrrs t1, 0xF14, zero",   # mhartid，测试台喂 1 进去
     "  sw   t1, 0x7F4(a0)",
-    "  lui  a2, 0x10001",        # uart0 基址 0x1000_1000，读自发现头
+    "  lui  a2, 0x02020",        # uart0 基址 0x1000_1000，读自发现头
     "  lw   t2, 0x0F4(a2)",      # ARCH_ID = 0x0600_0004
     "  sw   t2, 0x7E8(a0)",
     "  lw   t2, 0x0FC(a2)",      # VERSION = 0x0001_0000
@@ -90,6 +90,8 @@ import Apb4::*;
 import Hart::*;
 import Uart::*;
 import Aclint::*;
+import GpioGen::*;
+import Timer::*;
 import Aplic::*;
 import SocMpuPkg::*;
 import SocProg::*;
@@ -125,10 +127,12 @@ module mkSocTb(Empty);
     soc.cpu_pins.hartid(1);
     // 计时器的时基由外面给。原来一直按在 0，mtime 一拍都不走——
     // 那样「计时器中断」这条判据永远是绿的，因为它根本没机会红。
-    soc.clint_pins.tick(tick[0]);
+    soc.plat_clint0_pins.tick(tick[0]);
     soc.plic0_pins.src(0);
-    soc.uart0_pins.rxd(1);
-    soc.uart0_pins.cts(1);
+    soc.plat_uart0_pins.rxd(1);
+    soc.plat_uart0_pins.cts(1);
+    soc.plat_gpio0_pins.pin_in(0);
+    soc.plat_timer0_pins.capt(0);
   endrule
 
   rule ticking;

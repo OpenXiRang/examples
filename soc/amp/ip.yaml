@@ -16,6 +16,7 @@ deps:
   xrmath: ^0.1
   amba: ^0.1
   cache: ^0.1
+  xrsubsys: ^0.1
 instances:
 - name: cpu_big
   of: rvcore
@@ -59,19 +60,6 @@ instances:
     words: 1024
     sync: true
   addr: 2147483648
-- name: uart0
-  of: uart
-  with:
-    fifoDepth: 8
-    parity: false
-    flowctrl: false
-  addr: 268439552
-- name: clint
-  of: aclint
-  with:
-    harts: 2
-    ssip: true
-  addr: 33554432
 - name: plic0
   of: aplic
   with:
@@ -86,19 +74,26 @@ instances:
     locks: 32
     spinlock: true
   addr: 268472320
+- name: plat
+  of: xrsubsys
+  with:
+    clint0.harts: 2
+    clint0.ssip: true
+    uart0.parity: false
+  addr: 33554432
 connect:
 - to: cpu_big.irq.irq
   desc: Big Linux core interrupts from CLINT, PLIC context 0, and SSWI
   args:
-  - clint.msip[0] == 1
-  - clint.mtip[0] == 1
+  - plat_clint0.msip[0] == 1
+  - plat_clint0.mtip[0] == 1
   - plic0.eip[0] == 1
-  - clint.setssip[0] == 1
+  - plat_clint0.setssip[0] == 1
 - to: cpu_rt.irq.irq
   desc: Little RTOS core M-mode interrupts from CLINT and PLIC context 1
   args:
-  - clint.msip[1] == 1
-  - clint.mtip[1] == 1
+  - plat_clint0.msip[1] == 1
+  - plat_clint0.mtip[1] == 1
   - plic0.eip[1] == 1
   - 'False'
 pipe:

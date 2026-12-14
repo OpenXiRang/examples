@@ -54,7 +54,7 @@ packages:
   kind: ip
   source:
     path: soc-mcu
-  digest: sha256:d9857a61428e0d68ff3ae642f8978664
+  digest: sha256:6a0cbe2c7b411d1d25dbcec6b9c71722
 - name: spi
   version: 0.1.0
   kind: ip
@@ -109,3 +109,9 @@ packages:
   source:
     path: xrmath
   digest: sha256:153ad224a86707709ab8cdc6716ee95f
+- name: xrsubsys
+  version: 0.1.0
+  kind: ip
+  source:
+    path: xrsubsys
+  digest: sha256:7cc1b69060b70aaf1b23fde497dbbdcc

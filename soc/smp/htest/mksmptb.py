@@ -65,6 +65,8 @@ import Apb4::*;
 import Hart::*;
 import Uart::*;
 import Aclint::*;
+import GpioGen::*;
+import Timer::*;
 import Aplic::*;
 import SocSmpPkg::*;
 import SmpProg::*;
@@ -99,10 +101,12 @@ module mkSmpTb(Empty);
     soc.cpu0_pins.hartid(0);
     soc.cpu1_pins.halt(ph == Load);
     soc.cpu1_pins.hartid(1);
-    soc.clint_pins.tick(0);
+    soc.plat_clint0_pins.tick(0);
     soc.plic0_pins.src(0);
-    soc.uart0_pins.rxd(1);
-    soc.uart0_pins.cts(1);
+    soc.plat_uart0_pins.rxd(1);
+    soc.plat_uart0_pins.cts(1);
+    soc.plat_gpio0_pins.pin_in(0);
+    soc.plat_timer0_pins.capt(0);
   endrule
 
   rule step;

@@ -25,9 +25,9 @@ PINS = "\n".join([
     "    // 这些外设测试台用不上，但引脚都是 always_enabled，每拍得有个值",
     "    soc.uart1_pins.rxd(1);",
     "    soc.uart1_pins.cts(1);",
-    "    soc.gpioa_pins.pin_in(0);",
+    "    soc.plat_gpio0_pins.pin_in(0);",
     "    soc.gpiob_pins.pin_in(0);",
-    "    soc.timer0_pins.capt(0);",
+    "    soc.plat_timer0_pins.capt(0);",
     "    soc.pwm0_pins.fault_in(0);",
     "    soc.pwm0_pins.cap_in(0);",
     "    soc.spi0_pins.io_i(0);",
@@ -52,7 +52,7 @@ def swap(old: str, new: str) -> None:
 
 swap('    "  sw   t3, 0x7F8(a0)",\n',
      '    "  sw   t3, 0x7F8(a0)",\n'
-     '    "  lui  a2, 0x10001",\n'
+     '    "  lui  a2, 0x02020",\n'
      '    "  addi t4, zero, 0x1A5",\n'
      '    "  sw   t4, 0x18(a2)",\n'
      '    "  lw   t5, 0x18(a2)",\n'

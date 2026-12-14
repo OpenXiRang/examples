@@ -137,6 +137,7 @@ jobs:
           python3 -m xirang.cli test to2610-rvv -o /tmp/mx/to2610-rvv
           python3 -m xirang.cli test to2610-whisper -o /tmp/mx/to2610-whisper
           python3 -m xirang.cli test to2610-yolo26n -o /tmp/mx/to2610-yolo26n
+          python3 -m xirang.cli test to2610-u2s -o /tmp/mx/to2610-u2s
 
   examples-os:
     uses: OpenXiRang/.github/.github/workflows/os-matrix.yml@main

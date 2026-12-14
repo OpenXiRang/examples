@@ -15,6 +15,7 @@ deps:
   xrmath: ^0.1
   amba: ^0.1
   cache: ^0.1
+  xrsubsys: ^0.1
 instances:
 - name: cpu
   of: rvcore
@@ -42,19 +43,6 @@ instances:
     words: 1024
     sync: true
   addr: 2147483648
-- name: uart0
-  of: uart
-  with:
-    fifoDepth: 8
-    parity: false
-    flowctrl: false
-  addr: 268439552
-- name: clint
-  of: aclint
-  with:
-    harts: 1
-    ssip: true
-  addr: 33554432
 - name: plic0
   of: aplic
   with:
@@ -62,14 +50,21 @@ instances:
     sources: 8
     contexts: 2
   addr: 201326592
+- name: plat
+  of: xrsubsys
+  with:
+    clint0.harts: 1
+    clint0.ssip: true
+    uart0.parity: false
+  addr: 33554432
 connect:
 - to: cpu.irq.irq
   desc: 平台的四根中断线：软件中断与计时器来自 clint，外部中断来自 plic，第四根是 SSWI 的边沿
   args:
-  - clint.msip[0] == 1
-  - clint.mtip[0] == 1
+  - plat_clint0.msip[0] == 1
+  - plat_clint0.mtip[0] == 1
   - plic0.eip[0] == 1
-  - clint.setssip[0] == 1
+  - plat_clint0.setssip[0] == 1
 pipe:
 - manager: cpu.imem
   target: l1i.up

@@ -15,6 +15,7 @@ deps:
   xbar: ^0.1
   xrmath: ^0.1
   amba: ^0.1
+  xrsubsys: ^0.1
 instances:
 - name: cpu0
   of: rvcore
@@ -31,19 +32,6 @@ instances:
   with:
     words: 1024
   addr: 2147483648
-- name: uart0
-  of: uart
-  with:
-    fifoDepth: 8
-    parity: false
-    flowctrl: false
-  addr: 268439552
-- name: clint
-  of: aclint
-  with:
-    harts: 2
-    ssip: false
-  addr: 33554432
 - name: plic0
   of: aplic
   with:
@@ -58,19 +46,26 @@ instances:
     locks: 32
     spinlock: true
   addr: 268472320
+- name: plat
+  of: xrsubsys
+  with:
+    clint0.harts: 2
+    clint0.ssip: false
+    uart0.parity: false
+  addr: 33554432
 connect:
 - to: cpu0.irq.irq
   desc: 0 号核：clint 的第 0 份、plic 的第 0 个上下文
   args:
-  - clint.msip[0] == 1
-  - clint.mtip[0] == 1
+  - plat_clint0.msip[0] == 1
+  - plat_clint0.mtip[0] == 1
   - plic0.eip[0] == 1
   - 'False'
 - to: cpu1.irq.irq
   desc: 1 号核：各取第 1 份
   args:
-  - clint.msip[1] == 1
-  - clint.mtip[1] == 1
+  - plat_clint0.msip[1] == 1
+  - plat_clint0.mtip[1] == 1
   - plic0.eip[1] == 1
   - 'False'
 test:

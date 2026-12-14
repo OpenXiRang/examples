@@ -120,10 +120,10 @@ module mkSocTb(Empty);
     soc.cpu_pins.hartid(1);
     // 计时器的时基由外面给。原来一直按在 0，mtime 一拍都不走——
     // 那样「计时器中断」这条判据永远是绿的，因为它根本没机会红。
-    soc.clint_pins.tick(tick[0]);
+    soc.plat_clint0_pins.tick(tick[0]);
     soc.plic0_pins.src(0);
-    soc.uart0_pins.rxd(1);
-    soc.uart0_pins.cts(1);
+    soc.plat_uart0_pins.rxd(1);
+    soc.plat_uart0_pins.cts(1);
   endrule
 
   rule ticking;

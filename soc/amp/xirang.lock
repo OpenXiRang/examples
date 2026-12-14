@@ -25,6 +25,12 @@ packages:
   source:
     path: cache
   digest: sha256:8caf31209628a2e2fd93b35964fc4d55
+- name: gpio
+  version: 0.2.0
+  kind: ip
+  source:
+    path: gpio
+  digest: sha256:090551ea909a7062cb9eecad8787a047
 - name: mbox
   version: 0.1.0
   kind: ip
@@ -42,13 +48,19 @@ packages:
   kind: ip
   source:
     path: soc-amp
-  digest: sha256:6ef52d742b272f4e12b313c0ee9ae7c9
+  digest: sha256:982d2601b5af7437632dce7e7f10f2cf
 - name: sram
   version: 0.1.0
   kind: ip
   source:
     path: sram
   digest: sha256:eedec120e2c6295c305f137ed107cb3d
+- name: timer
+  version: 0.1.0
+  kind: ip
+  source:
+    path: timer
+  digest: sha256:a5595166736726778e1529afa9a09e40
 - name: uart
   version: 0.1.0
   kind: ip
@@ -79,3 +91,9 @@ packages:
   source:
     path: xrmath
   digest: sha256:153ad224a86707709ab8cdc6716ee95f
+- name: xrsubsys
+  version: 0.1.0
+  kind: ip
+  source:
+    path: xrsubsys
+  digest: sha256:7cc1b69060b70aaf1b23fde497dbbdcc
