@@ -130,7 +130,7 @@ jobs:
       - name: Lint all 23 assemblies, run org DAG audit, and test reference SoCs
         run: |
           set -euo pipefail
-          export PATH="$HOME/bsc-install/bin:$HOME/tools/oss-cad-suite/bin:$PATH"
+          export PATH="$HOME/bsc-install/bin:$PATH:$HOME/tools/oss-cad-suite/bin"
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           python3 -m xirang.cli -p /tmp/ws_org audit --org
