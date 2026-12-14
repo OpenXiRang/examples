@@ -5,7 +5,7 @@ identity:
   slug: soc-mcu-openxirang
   display_name: Microcontroller reference SoC
   category: soc
-  maturity: planned
+  maturity: simulated
   summary: 'A microcontroller class SoC assembled entirely from the catalogue: a core,
     on chip memory, the timer, and eleven peripherals, with no RTL of its own.'
 bus: apb4

@@ -7,7 +7,7 @@ identity:
   summary: A Linux-capable big core with caches and MMU paired with a minimal M-mode
     RTOS little core, sharing memory, CLINT, PLIC and mailbox.
   category: soc
-  maturity: planned
+  maturity: simulated
 bus: apb4
 deps:
   xrabi: ^0.1

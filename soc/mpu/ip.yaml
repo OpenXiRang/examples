@@ -6,7 +6,7 @@ identity:
   display_name: Single core SoC with an MMU
   summary: A core, memory and the interrupt controllers, assembled from the catalogue.
   category: soc
-  maturity: planned
+  maturity: simulated
 bus: apb4
 deps:
   xrabi: ^0.1

@@ -18,7 +18,7 @@ packages:
   kind: ip
   source:
     path: soc-switch
-  digest: sha256:9cae80fd9ae86165d2e75e98989769c2
+  digest: sha256:9c40bfdb6320d0139202a6119395dc85
 - name: xbar
   version: 0.1.0
   kind: library

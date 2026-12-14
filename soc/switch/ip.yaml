@@ -5,7 +5,7 @@ identity:
   slug: soc-switch-openxirang
   display_name: Ethernet switch reference SoC
   category: soc
-  maturity: planned
+  maturity: simulated
   summary: A coreless four-port Ethernet switch assembled from the catalogue and managed
     over the external APB4 port, with no RTL of its own.
 bus: apb4

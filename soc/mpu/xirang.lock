@@ -36,7 +36,7 @@ packages:
   kind: ip
   source:
     path: soc-mpu
-  digest: sha256:1c97f0897fdb09a268baa90bf45f4b30
+  digest: sha256:52ed51577c444a8f56272f06e11f7bf7
 - name: sram
   version: 0.1.0
   kind: ip
