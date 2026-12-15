@@ -228,3 +228,47 @@ jobs:
     with:
       profile: "core_rv_a"
       timeout_minutes: 120
+
+  topology-os:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pkg: soc-mcu
+            profiles: "embassy,freertos"
+          - pkg: soc-mpu
+            profiles: "boot_matrix,sys_caps"
+          - pkg: soc-smp
+            profiles: "sys_caps,containers_p8s,userspace_full"
+          - pkg: soc-amp
+            profiles: "topo_amp"
+          - pkg: soc-noc
+            profiles: "topo_noc"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: OpenXiRang/verify
+          path: _verify
+      - name: Install topology OS/RTOS toolchain dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            qemu-system-riscv qemu-system-x86 qemu-system-arm \
+            qemu-efi-riscv64 qemu-efi-aarch64 ovmf u-boot-qemu opensbi \
+            clang lld dosfstools mtools cpio curl golang-go \
+            gcc-riscv64-linux-gnu g++-riscv64-linux-gnu libc6-dev-riscv64-cross gcc-riscv64-unknown-elf
+          if [ "${{ matrix.pkg }}" = "soc-mcu" ] || [ "${{ matrix.pkg }}" = "soc-smp" ]; then
+            if ! command -v rustup >/dev/null 2>&1; then
+              curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+              export PATH="$HOME/.cargo/bin:$PATH"
+            fi
+            rustup target add riscv32imac-unknown-none-elf riscv64gc-unknown-linux-musl
+          fi
+      - name: Run ${{ matrix.pkg }} matched OS/RTOS suite (${{ matrix.profiles }})
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.cargo/bin:$PATH"
+          python3 _verify/run_all.py --profiles "${{ matrix.profiles }}"
