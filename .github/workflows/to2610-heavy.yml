@@ -6,34 +6,20 @@ on:
   workflow_dispatch:
 
 jobs:
-  to2610-heavy:
+  to2610-lint-solve:
     runs-on: ubuntu-26.04
-    timeout-minutes: 180
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: "3.14"
-      - name: Cache bsc 2026.01
-        id: bsc-cache
-        uses: actions/cache@v6
-        with:
-          path: ~/bsc-install
-          key: bsc-2026.01-ubuntu-26.04
-      - name: Install bsc 2026.01 if not cached
-        if: steps.bsc-cache.outputs.cache-hit != 'true'
+      - name: Mount closure and lint/solve all 14 to2610 targets
         run: |
           set -euo pipefail
-          mkdir -p ~/bsc-install
-          curl -fsSL "https://github.com/B-Lang-org/bsc/releases/download/2026.01/bsc-2026.01-ubuntu-26.04.tar.gz" | tar -xz -C ~/bsc-install --strip-components=1
-      - name: Install tools and mount workspace closure
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq verilator iverilog
           git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
           git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
-          pip install -q pyyaml cocotb
+          pip install -q pyyaml
           mkdir -p /tmp/ws_ex
           python3 - <<'PY'
           import pathlib, subprocess, yaml
@@ -62,10 +48,6 @@ jobs:
               d = yaml.safe_load((src / "ip.yaml").read_text())
               (ws_ex / d["name"]).symlink_to(src)
           PY
-      - name: Verify heavy to2610 switch/router/rvv/whisper/yolo26n gates
-        run: |
-          set -euo pipefail
-          export PATH="$HOME/bsc-install/bin:$PATH"
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           cd /tmp/ws_ex
@@ -73,7 +55,86 @@ jobs:
             python3 -m xirang.cli lint "$pkg"
             python3 -m xirang.cli solve "$pkg"
           done
-          python3 -m xirang.cli test to2610-u2s -o /tmp/hx/u2s
-          python3 -m xirang.cli test to2610-rvv -o /tmp/hx/rvv
-          python3 -m xirang.cli test to2610-whisper -o /tmp/hx/whisper
-          python3 -m xirang.cli test to2610-yolo26n -o /tmp/hx/yolo26n
+
+  to2610-sim:
+    needs: to2610-lint-solve
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [to2610-u2s, to2610-rvv, to2610-whisper, to2610-yolo26n]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Cache bsc 2026.01
+        id: bsc-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/bsc-install
+          key: bsc-2026.01-ubuntu-26.04
+      - name: Install bsc 2026.01 if not cached
+        if: steps.bsc-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/bsc-install
+          curl -fsSL "https://github.com/B-Lang-org/bsc/releases/download/2026.01/bsc-2026.01-ubuntu-26.04.tar.gz" | tar -xz -C ~/bsc-install --strip-components=1
+      - name: Install tools, mount closure, and test ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq verilator iverilog
+          git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
+          git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
+          pip install -q pyyaml cocotb
+          mkdir -p /tmp/ws_ex
+          python3 - <<'PY'
+          import pathlib, subprocess, yaml
+          ex = pathlib.Path(".").resolve()
+          ws_ex = pathlib.Path("/tmp/ws_ex")
+          idx = yaml.safe_load(pathlib.Path("/tmp/xr_index/packages.yaml").read_text())["packages"]
+          hw_strata = {"L1", "L2", "L3a", "L3b", "L4", "L5", "L6", "X-Target"}
+          skip_repos = {"examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"}
+          pkg_info = {}
+          for name, ent in idx.items():
+              if ent.get("spec") == "2.0" and (ent.get("stratum") or ent.get("layer")) in hw_strata and ent.get("repo") and ent["repo"] not in skip_repos:
+                  pkg_info[name] = ent
+          for m in yaml.safe_load((ex / "workspace.yaml").read_text())["members"]:
+              src = ex / m
+              d = yaml.safe_load((src / "ip.yaml").read_text())
+              (ws_ex / d["name"]).symlink_to(src)
+              pkg_info[d["name"]] = {"repo": "examples", "_src": src}
+          queue = ["${{ matrix.target }}", "pdkics55"]
+          closure = set()
+          cloned = pathlib.Path("/tmp/xr_repos")
+          cloned.mkdir(parents=True, exist_ok=True)
+          while queue:
+              cur = queue.pop()
+              if cur in closure or cur not in pkg_info:
+                  continue
+              closure.add(cur)
+              ent = pkg_info[cur]
+              r = ent["repo"]
+              if r != "examples" and not (cloned / r).exists():
+                  subprocess.run(["git", "clone", "--depth=1", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
+                  if (cloned / r / ".gitmodules").is_file():
+                      subprocess.run(["git", "-C", str(cloned / r), "submodule", "update", "--init", "--depth=1"], check=True)
+              src = ent["_src"] if r == "examples" else (cloned / r if ent.get("subdir", ".") in (".", "", None) else cloned / r / ent["subdir"])
+              if not (ws_ex / cur).exists():
+                  (ws_ex / cur).symlink_to(src)
+              d = yaml.safe_load((src / "ip.yaml").read_text()) or {}
+              for k in ("deps", "dev_deps", "optional_deps"):
+                  for dep in (d.get(k) or {}).keys():
+                      if dep not in closure:
+                          queue.append(dep)
+              for inst in (d.get("instances") or []):
+                  if isinstance(inst, dict) and inst.get("of") and inst["of"] not in closure:
+                      queue.append(inst["of"])
+          PY
+          export PATH="$HOME/bsc-install/bin:$PATH"
+          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
+          export PYTHONPATH
+          cd /tmp/ws_ex
+          python3 -m xirang.cli test "${{ matrix.target }}" -o "/tmp/hx/${{ matrix.target }}"

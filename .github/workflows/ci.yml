@@ -7,9 +7,110 @@ on:
   workflow_dispatch:
 
 jobs:
-  soc-gate:
+  lint-solve:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: Install xirang and mount canonical v3 dependencies from index
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
+          git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
+          pip install -q pyyaml
+          mkdir -p /tmp/ws_org /tmp/ws_ex
+          python3 - <<'PY'
+          import pathlib, subprocess, yaml
+          ex = pathlib.Path(".").resolve()
+          ws_org = pathlib.Path("/tmp/ws_org")
+          ws_ex = pathlib.Path("/tmp/ws_ex")
+          idx = yaml.safe_load(pathlib.Path("/tmp/xr_index/packages.yaml").read_text())["packages"]
+          hw_strata = {"L1", "L2", "L3a", "L3b", "L4", "L5", "L6", "X-Target"}
+          skip_repos = {"examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"}
+          repos_needed = sorted({
+              ent["repo"]
+              for ent in idx.values()
+              if ent.get("spec") == "2.0" and (ent.get("stratum") or ent.get("layer")) in hw_strata and ent.get("repo") and ent["repo"] not in skip_repos
+          })
+          cloned = pathlib.Path("/tmp/xr_repos")
+          cloned.mkdir(parents=True, exist_ok=True)
+          for r in repos_needed:
+              subprocess.run(["git", "clone", "--depth=1", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
+          pkg_info = {}
+          for name, ent in idx.items():
+              if ent.get("spec") != "2.0" or (ent.get("stratum") or ent.get("layer")) not in hw_strata:
+                  continue
+              r = ent.get("repo")
+              if r in repos_needed:
+                  sub = ent.get("subdir", ".")
+                  src = cloned / r if sub in (".", "", None) else cloned / r / sub
+                  if src.exists():
+                      pkg_info[name] = (r, src)
+                      dst = ws_org / name
+                      if not dst.exists():
+                          dst.symlink_to(src)
+          for m in yaml.safe_load((ex / "workspace.yaml").read_text())["members"]:
+              src = ex / m
+              d = yaml.safe_load((src / "ip.yaml").read_text())
+              name = d["name"]
+              for ws in (ws_org, ws_ex):
+                  dst = ws / name
+                  if not dst.exists():
+                      dst.symlink_to(src)
+          for name, (_, src) in pkg_info.items():
+              dst = ws_ex / name
+              if not dst.exists():
+                  dst.symlink_to(src)
+          PY
+      - name: Audit org DAG and lint/solve all 23 assemblies
+        run: |
+          set -euo pipefail
+          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
+          export PYTHONPATH
+          python3 -m xirang.cli -p /tmp/ws_org audit --org
+          cd /tmp/ws_ex
+          for pkg in soc-mcu soc-amp soc-mpu soc-smp soc-noc soc-router soc-switch soc-iot soc-edge to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
+            python3 -m xirang.cli lint "$pkg"
+            python3 -m xirang.cli solve "$pkg"
+          done
+
+  soc-sim:
+    needs: lint-solve
     runs-on: ubuntu-26.04
     timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pkg: soc-mcu
+            point: ""
+          - pkg: soc-router
+            point: ""
+          - pkg: soc-switch
+            point: ""
+          - pkg: soc-noc
+            point: ""
+          - pkg: soc-smp
+            point: "--point Default"
+          - pkg: soc-mpu
+            point: "--point Default"
+          - pkg: soc-amp
+            point: "--point Default"
+          - pkg: soc-iot
+            point: "--point Default"
+          - pkg: soc-edge
+            point: "--point Default"
+          - pkg: to2610-rvv
+            point: ""
+          - pkg: to2610-whisper
+            point: ""
+          - pkg: to2610-yolo26n
+            point: ""
+          - pkg: to2610-u2s
+            point: ""
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -41,7 +142,7 @@ jobs:
           curl -fsSL -o /tmp/oss-cad-suite.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-08/oss-cad-suite-linux-x64-20261208.tgz
           tar -xzf /tmp/oss-cad-suite.tgz -C ~/tools
           rm -f /tmp/oss-cad-suite.tgz
-      - name: Install xirang and mount canonical v3 dependencies from index
+      - name: Mount closure and test ${{ matrix.pkg }}
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -49,64 +150,41 @@ jobs:
           git clone --depth 1 https://github.com/OpenXiRang/xirang /tmp/xirang
           git clone --depth 1 https://github.com/OpenXiRang/index /tmp/xr_index
           pip install -q pyyaml
-          mkdir -p /tmp/ws_org /tmp/ws_ex
-          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
-          export PYTHONPATH
+          mkdir -p /tmp/ws_ex
           python3 - <<'PY'
           import pathlib, subprocess, yaml
           ex = pathlib.Path(".").resolve()
-          ws_org = pathlib.Path("/tmp/ws_org")
           ws_ex = pathlib.Path("/tmp/ws_ex")
           idx = yaml.safe_load(pathlib.Path("/tmp/xr_index/packages.yaml").read_text())["packages"]
           hw_strata = {"L1", "L2", "L3a", "L3b", "L4", "L5", "L6", "X-Target"}
           skip_repos = {"examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"}
-          repos_needed = sorted({
-              ent["repo"]
-              for ent in idx.values()
-              if ent.get("spec") == "2.0" and (ent.get("stratum") or ent.get("layer")) in hw_strata and ent.get("repo") and ent["repo"] not in skip_repos
-          })
-          cloned = pathlib.Path("/tmp/xr_repos")
-          cloned.mkdir(parents=True, exist_ok=True)
-          for r in repos_needed:
-              subprocess.run(["git", "clone", "--depth=1", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
-
           pkg_info = {}
           for name, ent in idx.items():
-              if ent.get("spec") != "2.0" or (ent.get("stratum") or ent.get("layer")) not in hw_strata:
-                  continue
-              r = ent.get("repo")
-              if r in repos_needed:
-                  sub = ent.get("subdir", ".")
-                  src = cloned / r if sub in (".", "", None) else cloned / r / sub
-                  if src.exists():
-                      pkg_info[name] = (r, src)
-                      dst = ws_org / name
-                      if not dst.exists():
-                          dst.symlink_to(src)
-
-          ex_members = []
+              if ent.get("spec") == "2.0" and (ent.get("stratum") or ent.get("layer")) in hw_strata and ent.get("repo") and ent["repo"] not in skip_repos:
+                  pkg_info[name] = ent
           for m in yaml.safe_load((ex / "workspace.yaml").read_text())["members"]:
               src = ex / m
               d = yaml.safe_load((src / "ip.yaml").read_text())
-              name = d["name"]
-              pkg_info[name] = ("examples", src)
-              ex_members.append(name)
-              dst = ws_org / name
-              if not dst.exists():
-                  dst.symlink_to(src)
-
-          queue = list(ex_members)
-          if "pdkics55" in pkg_info:
-              queue.append("pdkics55")
-          closure = set()
-          closure_repos = set()
+              (ws_ex / d["name"]).symlink_to(src)
+              pkg_info[d["name"]] = {"repo": "examples", "_src": src}
+          queue = ["${{ matrix.pkg }}", "pdkics55"]
+          closure, repos = set(), set()
+          cloned = pathlib.Path("/tmp/xr_repos")
+          cloned.mkdir(parents=True, exist_ok=True)
           while queue:
               cur = queue.pop()
               if cur in closure or cur not in pkg_info:
                   continue
               closure.add(cur)
-              r, src = pkg_info[cur]
-              closure_repos.add(r)
+              ent = pkg_info[cur]
+              r = ent["repo"]
+              if r != "examples" and not (cloned / r).exists():
+                  subprocess.run(["git", "clone", "--depth=1", f"https://github.com/OpenXiRang/{r}.git", str(cloned / r)], check=True)
+                  if (cloned / r / ".gitmodules").is_file():
+                      subprocess.run(["git", "-C", str(cloned / r), "submodule", "update", "--init", "--depth=1"], check=True)
+              src = ent["_src"] if r == "examples" else (cloned / r if ent.get("subdir", ".") in (".", "", None) else cloned / r / ent["subdir"])
+              if not (ws_ex / cur).exists():
+                  (ws_ex / cur).symlink_to(src)
               d = yaml.safe_load((src / "ip.yaml").read_text()) or {}
               for k in ("deps", "dev_deps", "optional_deps"):
                   for dep in (d.get(k) or {}).keys():
@@ -115,48 +193,15 @@ jobs:
               for inst in (d.get("instances") or []):
                   if isinstance(inst, dict) and inst.get("of") and inst["of"] not in closure:
                       queue.append(inst["of"])
-
-          for r in sorted(closure_repos):
-              if r != "examples" and (cloned / r / ".gitmodules").is_file():
-                  subprocess.run(["git", "-C", str(cloned / r), "submodule", "update", "--init", "--depth=1"], check=True)
-
-          for name in sorted(closure):
-              _, src = pkg_info[name]
-              dst = ws_ex / name
-              if not dst.exists():
-                  dst.symlink_to(src)
-          print(f"Mounted {len(list(ws_org.iterdir()))} org packages and {len(list(ws_ex.iterdir()))} examples-closure packages")
           PY
-      - name: Lint all 23 assemblies, run org DAG audit, and test reference SoCs
-        run: |
-          set -euo pipefail
           export PATH="$HOME/bsc-install/bin:$PATH:$HOME/tools/oss-cad-suite/bin"
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
-          python3 -m xirang.cli -p /tmp/ws_org audit --org
           cd /tmp/ws_ex
-          for pkg in soc-mcu soc-amp soc-mpu soc-smp soc-noc soc-router soc-switch soc-iot soc-edge to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
-            python3 -m xirang.cli lint "$pkg"
-            python3 -m xirang.cli solve "$pkg"
-          done
-          python3 -m xirang.cli test soc-mcu -o /tmp/mx/soc-mcu
-          python3 -m xirang.cli test soc-router -o /tmp/mx/soc-router
-          python3 -m xirang.cli test soc-switch -o /tmp/mx/soc-switch
-          python3 -m xirang.cli test soc-noc -o /tmp/mx/soc-noc
-          python3 -m xirang.cli test soc-smp --point Default -o /tmp/mx/soc-smp
-          python3 -m xirang.cli test soc-mpu --point Default -o /tmp/mx/soc-mpu
-          python3 -m xirang.cli test soc-amp --point Default -o /tmp/mx/soc-amp
-          python3 -m xirang.cli test soc-iot --point Default -o /tmp/mx/soc-iot
-          python3 -m xirang.cli test soc-edge --point Default -o /tmp/mx/soc-edge
-          python3 -m xirang.cli test to2610-rvv -o /tmp/mx/to2610-rvv
-          python3 -m xirang.cli test to2610-whisper -o /tmp/mx/to2610-whisper
-          python3 -m xirang.cli test to2610-yolo26n -o /tmp/mx/to2610-yolo26n
-          python3 -m xirang.cli test to2610-u2s -o /tmp/mx/to2610-u2s
+          python3 -m xirang.cli test "${{ matrix.pkg }}" ${{ matrix.point }} -o "/tmp/mx/${{ matrix.pkg }}"
 
   examples-os:
     uses: OpenXiRang/.github/.github/workflows/os-matrix.yml@main
     with:
       profile: "core_rv_a"
       timeout_minutes: 120
-      idle_timeout_sec: 420
-      max_suite_sec: 3600
