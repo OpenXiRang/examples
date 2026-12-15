@@ -69,10 +69,11 @@ jobs:
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           cd /tmp/ws_ex
-          for pkg in to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-smp to2610-smt to2610-soc to2610-switch; do
+          for pkg in to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
             python3 -m xirang.cli lint "$pkg"
             python3 -m xirang.cli solve "$pkg"
           done
+          python3 -m xirang.cli test to2610-u2s -o /tmp/hx/u2s
           python3 -m xirang.cli test to2610-rvv -o /tmp/hx/rvv
           python3 -m xirang.cli test to2610-whisper -o /tmp/hx/whisper
           python3 -m xirang.cli test to2610-yolo26n -o /tmp/hx/yolo26n
