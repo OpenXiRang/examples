@@ -108,6 +108,20 @@ jobs:
           set -euo pipefail
           mkdir -p ~/bsc-install
           curl -fsSL "https://github.com/B-Lang-org/bsc/releases/download/2026.01/bsc-2026.01-ubuntu-26.04.tar.gz" | tar -xz -C ~/bsc-install --strip-components=1
+      - name: Cache oss-cad-suite (yosys)
+        id: oss-cad-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/tools/oss-cad-suite
+          key: oss-cad-suite-20261208-${{ runner.os }}
+      - name: Install oss-cad-suite if not cached
+        if: steps.oss-cad-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p ~/tools
+          curl -fsSL -o /tmp/oss-cad-suite.tgz https://github.com/YosysHQ/oss-cad-suite-build/releases/download/2026-12-08/oss-cad-suite-linux-x64-20261208.tgz
+          tar -xzf /tmp/oss-cad-suite.tgz -C ~/tools
+          rm -f /tmp/oss-cad-suite.tgz
       - name: Install tools, mount closure, and test ${{ matrix.target }}
         run: |
           set -euo pipefail
@@ -160,7 +174,7 @@ jobs:
                   if isinstance(inst, dict) and inst.get("of") and inst["of"] not in closure:
                       queue.append(inst["of"])
           PY
-          export PATH="$HOME/bsc-install/bin:$PATH"
+          export PATH="$HOME/bsc-install/bin:$PATH:$HOME/tools/oss-cad-suite/bin"
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           cd /tmp/ws_ex
