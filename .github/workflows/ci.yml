@@ -52,15 +52,38 @@ jobs:
                       dst = ws_org / name
                       if not dst.exists():
                           dst.symlink_to(src)
+          ex_members = []
           for m in yaml.safe_load((ex / "workspace.yaml").read_text())["members"]:
               src = ex / m
               d = yaml.safe_load((src / "ip.yaml").read_text())
               name = d["name"]
-              for ws in (ws_org, ws_ex):
-                  dst = ws / name
-                  if not dst.exists():
-                      dst.symlink_to(src)
-          for name, (_, src) in pkg_info.items():
+              pkg_info[name] = ("examples", src)
+              ex_members.append(name)
+              dst = ws_org / name
+              if not dst.exists():
+                  dst.symlink_to(src)
+          queue = list(ex_members) + (["pdkics55"] if "pdkics55" in pkg_info else [])
+          closure, closure_repos = set(), set()
+          while queue:
+              cur = queue.pop()
+              if cur in closure or cur not in pkg_info:
+                  continue
+              closure.add(cur)
+              r, src = pkg_info[cur]
+              closure_repos.add(r)
+              d = yaml.safe_load((src / "ip.yaml").read_text()) or {}
+              for k in ("deps", "dev_deps", "optional_deps"):
+                  for dep in (d.get(k) or {}).keys():
+                      if dep not in closure:
+                          queue.append(dep)
+              for inst in (d.get("instances") or []):
+                  if isinstance(inst, dict) and inst.get("of") and inst["of"] not in closure:
+                      queue.append(inst["of"])
+          for r in sorted(closure_repos):
+              if r != "examples" and (cloned / r / ".gitmodules").is_file():
+                  subprocess.run(["git", "-C", str(cloned / r), "submodule", "update", "--init", "--depth=1"], check=True)
+          for name in sorted(closure):
+              _, src = pkg_info[name]
               dst = ws_ex / name
               if not dst.exists():
                   dst.symlink_to(src)
