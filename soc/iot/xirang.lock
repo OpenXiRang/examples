@@ -36,7 +36,7 @@ packages:
   kind: ip
   source:
     path: soc-iot
-  digest: sha256:836675c337233a4820250175b64fbe4a
+  digest: sha256:db34376cd70195a9c24530ac448536d9
 - name: sram
   version: 0.1.0
   kind: ip

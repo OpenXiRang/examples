@@ -60,3 +60,12 @@ connect:
   - plat_clint0.mtip[0] == 1
   - 'False'
   - 'False'
+exports:
+- cpu.imsic
+- cpu.pins
+- plat_clint0.pins
+- plat_gpio0.pins
+- plat_timer0.pins
+- plat_uart0.pins
+- pwm0.pins
+- spi0.pins

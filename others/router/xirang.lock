@@ -18,7 +18,7 @@ packages:
   kind: ip
   source:
     path: soc-router
-  digest: sha256:6ba9e7d54ea58a9d626be67336eccc1b
+  digest: sha256:d2575a8a619ecae03e07d752ed17e998
 - name: xbar
   version: 0.1.0
   kind: library

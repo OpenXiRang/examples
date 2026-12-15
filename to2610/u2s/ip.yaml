@@ -69,3 +69,6 @@ test:
     task: chip
     timeout: 1800
 layer: L6
+exports:
+- spi0.pins
+- usb0.pins

@@ -18,7 +18,7 @@ packages:
   kind: ip
   source:
     path: to2610-u2s
-  digest: sha256:48526b9642bcf8e4d22b27b62191f875
+  digest: sha256:3983dc53df5540b9f0cb3d6e2f1c23b5
 - name: usb
   version: 0.1.0
   kind: ip

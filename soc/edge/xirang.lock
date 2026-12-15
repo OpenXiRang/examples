@@ -36,7 +36,7 @@ packages:
   kind: ip
   source:
     path: soc-edge
-  digest: sha256:4795479a75aec4358d8b5f2a38516ee9
+  digest: sha256:7d1194f6cdeffacb905f3d61c03b8b0e
 - name: spi
   version: 0.1.0
   kind: ip

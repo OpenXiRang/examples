@@ -3,10 +3,10 @@ members:
 - soc/amp
 - soc/mcu
 - soc/mpu
-- soc/noc
-- soc/router
+- others/noc
+- others/router
 - soc/smp
-- soc/switch
+- others/switch
 - to2610/amp
 - to2610/gpu
 - to2610/kvc

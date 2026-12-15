@@ -26,3 +26,5 @@ deps:
   xrphy: ^0.1
 layer: L6
 mode: waist
+exports:
+- sw0.pins

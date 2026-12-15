@@ -48,7 +48,7 @@ packages:
   kind: ip
   source:
     path: soc-amp
-  digest: sha256:982d2601b5af7437632dce7e7f10f2cf
+  digest: sha256:762258d64527a56a024e9b962fe75299
 - name: sram
   version: 0.1.0
   kind: ip

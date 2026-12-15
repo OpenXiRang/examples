@@ -59,3 +59,8 @@ sched:
       req_to_rsp: false
       rdy_to_req: false
       rsp_to_req: false
+exports:
+- cpu0.imsic
+- cpu0.irq
+- cpu0.pins
+- uart0.pins

@@ -81,3 +81,11 @@ test:
   - mem.sync
 layer: L6
 mode: waist
+exports:
+- cpu.imsic
+- cpu.pins
+- plat_clint0.pins
+- plat_gpio0.pins
+- plat_timer0.pins
+- plat_uart0.pins
+- plic0.pins

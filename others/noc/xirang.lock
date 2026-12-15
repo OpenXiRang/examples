@@ -30,7 +30,7 @@ packages:
   kind: ip
   source:
     path: soc-noc
-  digest: sha256:88f16ccecfa3a2f6604d09de629f44bc
+  digest: sha256:2805b98a5304c43350113a381b75ba0a
 - name: sram
   version: 0.1.0
   kind: ip

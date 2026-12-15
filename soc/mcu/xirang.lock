@@ -54,7 +54,7 @@ packages:
   kind: ip
   source:
     path: soc-mcu
-  digest: sha256:6a0cbe2c7b411d1d25dbcec6b9c71722
+  digest: sha256:dc9ff014724cbaef1122b78e76c6c632
 - name: spi
   version: 0.1.0
   kind: ip
