@@ -30,7 +30,7 @@ packages:
   kind: ip
   source:
     path: rvcore
-  digest: sha256:d4eaeab755fa51e45c19299e6135c547
+  digest: sha256:2c5461479bd1913ad18b4a4753bdac9a
 - name: soc-edge
   version: 0.1.0
   kind: ip
