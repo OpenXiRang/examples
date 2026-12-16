@@ -23,6 +23,7 @@ contract:
     dw: 32
 deps:
   tiny-gpu: ^0.1
+  spis: ^0.1
 emit:
 - kind: foreign
   lang: verilog
@@ -30,6 +31,7 @@ emit:
   setup: src
   rtl:
   - build/src/gpu.v
+  - build/src/mkSpisGpu.v
   - hwsrc/spi_regs.v
   - hwsrc/tgpu_soc.v
   - hwsrc/vga.v
