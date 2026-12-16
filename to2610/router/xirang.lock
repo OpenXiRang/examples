@@ -42,7 +42,7 @@ packages:
   kind: library
   source:
     path: xrabi
-  digest: sha256:8b7e199d802cd8fdf3fc5ad87b25ad74
+  digest: sha256:60f5cfcd4ca7c41e7b28df2cd6c8d7ef
 - name: xrchan
   version: 0.1.0
   kind: library
@@ -60,4 +60,4 @@ packages:
   kind: library
   source:
     path: xrphy
-  digest: sha256:96f745d09e04324bb3a690ca02bae15f
+  digest: sha256:308e0da033f28856e68ff4c5621008f2
