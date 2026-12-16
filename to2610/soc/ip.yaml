@@ -43,7 +43,7 @@ deps:
   xrphy: ^0.1
   pwm: ^0.2
   crc: ^0.1
-  serdes: ^0.2
+  serdes: ^0.3
 emit:
 - kind: foreign
   lang: sv
