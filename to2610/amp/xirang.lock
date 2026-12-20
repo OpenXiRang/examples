@@ -1,0 +1,25 @@
+xirang-lock: 1
+top: to2610-amp
+packages:
+- name: hazard3
+  version: 0.1.0
+  kind: ip
+  source:
+    path: hazard3
+  digest: sha256:139230f5d1a6bf066b0862a813c5264e
+- name: kianv
+  version: 0.1.0
+  kind: ip
+  source:
+    path: kianv
+  digest: sha256:9e656e3063cc0ca2e083af7d7d1f73b9
+- name: to2610-amp
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-amp
+  digest: sha256:efaf8846412ed4da723a7e7c5af20c03
+  rtl_order:
+  - hwsrc/amp_arb.v
+  - hwsrc/amp_ctl.v
+  - hwsrc/amp_rt_core.v

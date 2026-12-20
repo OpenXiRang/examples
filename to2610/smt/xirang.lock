@@ -1,0 +1,15 @@
+xirang-lock: 1
+top: to2610-smt
+packages:
+- name: kianv
+  version: 0.1.0
+  kind: ip
+  source:
+    path: kianv
+  digest: sha256:9e656e3063cc0ca2e083af7d7d1f73b9
+- name: to2610-smt
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-smt
+  digest: sha256:9cbdaf7f50e00ee3d33b38b64328878c

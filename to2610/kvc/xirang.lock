@@ -1,0 +1,15 @@
+xirang-lock: 1
+top: to2610-kvc
+packages:
+- name: kianv
+  version: 0.1.0
+  kind: ip
+  source:
+    path: kianv
+  digest: sha256:9e656e3063cc0ca2e083af7d7d1f73b9
+- name: to2610-kvc
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-kvc
+  digest: sha256:e60702c643bb6b455f69a7bd56c88dbd

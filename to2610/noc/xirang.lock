@@ -1,0 +1,50 @@
+xirang-lock: 1
+top: to2610-noc
+packages:
+- name: hazard3
+  version: 0.1.0
+  kind: ip
+  source:
+    path: hazard3
+  digest: sha256:139230f5d1a6bf066b0862a813c5264e
+- name: kianv
+  version: 0.1.0
+  kind: ip
+  source:
+    path: kianv
+  digest: sha256:9e656e3063cc0ca2e083af7d7d1f73b9
+- name: noc
+  version: 0.1.0
+  kind: library
+  source:
+    path: noc
+  digest: sha256:2689ea00bf2f8dbe63469364988dc028
+- name: picorv32
+  version: 0.1.0
+  kind: ip
+  source:
+    path: picorv32
+  digest: sha256:b0c0b7c37bd958a8f3d7cc62f2e2040e
+- name: to2610-noc
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-noc
+  digest: sha256:7ab2e9c43a78bd35e5933d5d1be135c0
+  rtl_order:
+  - hwsrc/noc_arb.v
+  - hwsrc/noc_pico.v
+  - hwsrc/noc_tile.v
+  - hwsrc/noc_time.v
+- name: xrabi
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrabi
+  digest: sha256:76a614ce92552cc22a0590ea7dc449b4
+- name: xrchan
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrchan
+  digest: sha256:cdd8141d3b742930910e34c3bed75f11

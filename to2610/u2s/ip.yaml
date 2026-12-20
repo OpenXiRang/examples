@@ -72,3 +72,4 @@ layer: L6
 exports:
 - spi0.pins
 - usb0.pins
+target: pdkics55

@@ -1,0 +1,18 @@
+xirang-lock: 1
+top: to2610-smp
+packages:
+- name: kianv
+  version: 0.1.0
+  kind: ip
+  source:
+    path: kianv
+  digest: sha256:9e656e3063cc0ca2e083af7d7d1f73b9
+- name: to2610-smp
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-smp
+  digest: sha256:949a4af53a1036622a42655ccfd46562
+  rtl_order:
+  - hwsrc/amp_ctl.v
+  - hwsrc/smp_arb.v

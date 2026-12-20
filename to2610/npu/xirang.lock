@@ -1,0 +1,23 @@
+xirang-lock: 1
+top: to2610-npu
+packages:
+- name: kianv
+  version: 0.1.0
+  kind: ip
+  source:
+    path: kianv
+  digest: sha256:9e656e3063cc0ca2e083af7d7d1f73b9
+- name: tinyqv
+  version: 0.1.0
+  kind: ip
+  source:
+    path: tinyqv
+  digest: sha256:eb17c47b6d7def9b2c7c46d9988d6cd5
+- name: to2610-npu
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-npu
+  digest: sha256:75ea9f74daf2ad54860d3e8ff5ca1b09
+  rtl_order:
+  - hwsrc/npu_mmio.v

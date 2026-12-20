@@ -1,0 +1,31 @@
+xirang-lock: 1
+top: to2610-gpu
+packages:
+- name: spis
+  version: 0.1.0
+  kind: ip
+  source:
+    path: spis
+  digest: sha256:8cf9b20015fa5dba40bbaaf05cc3587d
+- name: tiny-gpu
+  version: 0.1.0
+  kind: ip
+  source:
+    path: tiny-gpu
+  digest: sha256:a5ca2510f1aa350425bc633371398e4f
+- name: to2610-gpu
+  version: 0.1.0
+  kind: ip
+  source:
+    path: to2610-gpu
+  digest: sha256:7d66fb9885fff12a1e4da89776f948dd
+  rtl_order:
+  - hwsrc/spi_regs.v
+  - hwsrc/vga.v
+  - hwsrc/tgpu_soc.v
+- name: xrabi
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrabi
+  digest: sha256:76a614ce92552cc22a0590ea7dc449b4
