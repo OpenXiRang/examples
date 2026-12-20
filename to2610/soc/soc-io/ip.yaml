@@ -1,6 +1,7 @@
 name: soc-io
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
+layer: L6
 identity:
   slug: soc-io
   display_name: Peripheral block of to2610-soc
@@ -93,7 +94,7 @@ instances:
   of: crc
   addr: 0xF000
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
   amba: ^0.1
 asic:
   top: to2610_soc_io

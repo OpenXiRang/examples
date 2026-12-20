@@ -29,7 +29,7 @@ jobs:
           ws_ex = pathlib.Path("/tmp/ws_ex")
           idx = yaml.safe_load(pathlib.Path("/tmp/xr_index/packages.yaml").read_text())["packages"]
           hw_strata = {"L1", "L2", "L3a", "L3b", "L4", "L5", "L6", "X-Target"}
-          skip_repos = {"examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"}
+          skip_repos = {"examples", "xirang", "xrspec", "xrskel", "index", ".github", "openxirang.github.io", "verify"}
           repos_needed = sorted({
               ent["repo"]
               for ent in idx.values()
@@ -180,7 +180,7 @@ jobs:
           ws_ex = pathlib.Path("/tmp/ws_ex")
           idx = yaml.safe_load(pathlib.Path("/tmp/xr_index/packages.yaml").read_text())["packages"]
           hw_strata = {"L1", "L2", "L3a", "L3b", "L4", "L5", "L6", "X-Target"}
-          skip_repos = {"examples", "xirang", "xrspec", "xrskel", "index", ".github", "OpenXiRang.github.io", "verify"}
+          skip_repos = {"examples", "xirang", "xrspec", "xrskel", "index", ".github", "openxirang.github.io", "verify"}
           pkg_info = {}
           for name, ent in idx.items():
               if ent.get("spec") == "2.0" and (ent.get("stratum") or ent.get("layer")) in hw_strata and ent.get("repo") and ent["repo"] not in skip_repos:
