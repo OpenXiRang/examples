@@ -5,7 +5,7 @@ packages:
   version: 0.1.0
   kind: ip
   source:
-    path: to2610-rvv
+    path: /home/heke/xr/repos/examples/to2610/rvv
   digest: sha256:f0b472ea2ad17d0999f005a70ea349ad
   rtl_order:
   - rtl/to2610_rvv.sv
