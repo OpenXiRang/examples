@@ -12,7 +12,7 @@ packages:
   kind: library
   source:
     path: amba
-  digest: sha256:510322af067d41bd90bd42db2c26892e
+  digest: sha256:16540b521884c131b75f7a65e1502208
 - name: aplic
   version: 0.1.0
   kind: ip
@@ -36,7 +36,7 @@ packages:
   kind: ip
   source:
     path: rvcore
-  digest: sha256:2c5461479bd1913ad18b4a4753bdac9a
+  digest: sha256:93f5e8c5e55ae1743c1b4036f6716f1a
 - name: soc-mpu
   version: 0.1.0
   kind: ip
@@ -66,13 +66,13 @@ packages:
   kind: library
   source:
     path: xbar
-  digest: sha256:50c9b83933d4983a847aeaf952a82784
+  digest: sha256:d4ee037d1883fa0efcf356c8fb9e45e8
 - name: xrabi
   version: 0.1.0
   kind: library
   source:
     path: xrabi
-  digest: sha256:76a614ce92552cc22a0590ea7dc449b4
+  digest: sha256:c1e8aaf6ec9d8c7e1190acbae0ff51c5
 - name: xrchan
   version: 0.1.0
   kind: library
@@ -90,4 +90,4 @@ packages:
   kind: ip
   source:
     path: xrsubsys
-  digest: sha256:7cc1b69060b70aaf1b23fde497dbbdcc
+  digest: sha256:5901880bdcf80b2de0af65993c28628d

@@ -24,7 +24,7 @@ packages:
   kind: ip
   source:
     path: eth
-  digest: sha256:39f47bea180fc08cc45fc8c414218418
+  digest: sha256:368f0f0a954a9582295a6ad31025e41e
 - name: gpio
   version: 0.2.0
   kind: ip
@@ -129,13 +129,13 @@ packages:
   kind: library
   source:
     path: xbar
-  digest: sha256:50c9b83933d4983a847aeaf952a82784
+  digest: sha256:d4ee037d1883fa0efcf356c8fb9e45e8
 - name: xrabi
   version: 0.1.0
   kind: library
   source:
     path: xrabi
-  digest: sha256:76a614ce92552cc22a0590ea7dc449b4
+  digest: sha256:c1e8aaf6ec9d8c7e1190acbae0ff51c5
 - name: xrchan
   version: 0.1.0
   kind: library

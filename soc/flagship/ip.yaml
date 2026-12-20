@@ -1,0 +1,86 @@
+name: soc_flagship
+version: 0.1.0
+spec: '2.0'
+kind: ip
+lang: sv
+layer: L6
+identity:
+  slug: soc_flagship
+  display_name: Coherent Heterogeneous SMP Flagship SoC
+  category: soc
+  maturity: simulated
+  summary: Dual-hart RV64 coherent SMP + LA64 heterogeneous tile + RoCC systolic NPU + Veryl TSI + 1588v2 Ethernet offload.
+contract:
+  version: 1
+  ctrl:
+    shape: none
+    aw: 64
+    dw: 64
+params:
+  cohSets:
+    type: int
+    range: [4, 64]
+    default: 16
+    desc: Coherent L2 directory set count
+  cohWays:
+    type: choice
+    values: [2, 4, 8]
+    default: 4
+    desc: Coherent L2 associativity ways
+features:
+  npuEn:
+    type: bool
+    default: true
+    desc: Enable Chisel 7 INT8 systolic NPU tile
+  laTileEn:
+    type: bool
+    default: true
+    desc: Enable heterogeneous Chisel 7 LA64 tile
+constraints:
+- expr: is_pow2(cohSets) and is_pow2(cohWays)
+  msg: cohSets and cohWays must be powers of two
+test:
+  noarea:
+  - cohSets
+  - cohWays
+  - npuEn
+  - laTileEn
+  upstream:
+  - name: flagship
+    task: flagship
+    timeout: 600
+emit:
+- kind: foreign
+  lang: sv
+  top: soc_flagship
+  rtl:
+  - rtl/soc_flagship.sv
+  clock:
+    port: clk
+  reset:
+    port: rst_n
+    active: low
+    sync: false
+  ports:
+  - endpoint: status
+    kind: physical
+    type: FlagshipStatusIO
+    map:
+      done_o: done_o
+      err_o: err_o
+      swmr_ok_o: swmr_ok_o
+tasks:
+  flagship:
+    desc: Run Verilator polyglot coherent SMP + LA64 + NPU + TSI + Eth full-SoC test
+    run: bash htest/flagship.sh {{out}}
+    timeout: 600
+targets:
+  foreign:
+    driver: foreign
+sched:
+  sigma:
+    ctrl:
+      req_to_rdy: false
+      req_to_rsp: false
+      rdy_to_req: false
+      rsp_to_req: false
