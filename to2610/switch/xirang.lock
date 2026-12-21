@@ -60,4 +60,4 @@ packages:
   kind: library
   source:
     path: xrphy
-  digest: sha256:4d5d24b7ae8e93cb07b3c62c761054ee
+  digest: sha256:ea61da0db81eaca401bcc54a09811b29

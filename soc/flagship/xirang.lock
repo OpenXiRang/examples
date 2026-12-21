@@ -1,0 +1,11 @@
+xirang-lock: 1
+top: soc_flagship
+packages:
+- name: soc_flagship
+  version: 0.1.0
+  kind: ip
+  source:
+    path: soc_flagship
+  digest: sha256:b63731ade69bc15e80da61136e7701ae
+  rtl_order:
+  - rtl/soc_flagship.sv

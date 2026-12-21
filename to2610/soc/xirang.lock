@@ -48,13 +48,13 @@ packages:
   kind: ip
   source:
     path: onew
-  digest: sha256:b5b499256fe8d2afb56828e4767f7be8
+  digest: sha256:c07e8b23b4e1cbe1c40e74246e9296f4
 - name: ps2
   version: 0.1.0
   kind: ip
   source:
     path: ps2
-  digest: sha256:94fa6ac9d412754e495a38023b30d1a0
+  digest: sha256:ab370f4de2bdc9a25efecab309b02a2d
 - name: pwm
   version: 0.2.0
   kind: ip
@@ -84,7 +84,7 @@ packages:
   kind: ip
   source:
     path: spi
-  digest: sha256:2af869ea2d808eb719032c1eadf7de26
+  digest: sha256:bf580fd3f0eb35a0f180709b6f53b061
 - name: timer
   version: 0.1.0
   kind: ip
@@ -153,4 +153,4 @@ packages:
   kind: library
   source:
     path: xrphy
-  digest: sha256:4d5d24b7ae8e93cb07b3c62c761054ee
+  digest: sha256:ea61da0db81eaca401bcc54a09811b29
