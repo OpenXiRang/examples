@@ -24,3 +24,4 @@ members:
 - soc/iot
 - soc/edge
 - soc/flagship
+- soc/hetero5

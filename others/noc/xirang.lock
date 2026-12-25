@@ -24,7 +24,7 @@ packages:
   kind: ip
   source:
     path: rvcore
-  digest: sha256:93f5e8c5e55ae1743c1b4036f6716f1a
+  digest: sha256:6be7dd48e8cdac85f9d2ec1649a9926f
 - name: soc-noc
   version: 0.1.0
   kind: ip
