@@ -1,0 +1,77 @@
+name: soc-hetero5
+version: 0.1.0
+spec: '2.0'
+identity:
+  slug: soc-hetero5-openxirang
+  display_name: 5-ISA Coherent Heterogeneous SMP SoC
+  summary: Five coherent 64-bit processor tiles (RV64, AArch64, LoongArch64, MIPS64r6,
+    x86-64) sharing one MESI directory L2 hub (cohdir), 2D Mesh NoC fabric, SRAM,
+    hardware mailbox, and UART.
+  category: soc
+  maturity: simulated
+bus: apb4
+deps:
+  xrabi: ^0.1
+  xrchan: ^0.1
+  xbar: ^0.1
+  xrmath: ^0.1
+  amba: ^0.1
+  noc: ^0.1
+  cohdir: ^0.1
+  rvcore: ^0.1
+  aacore: ^0.1
+  lacore: ^0.1
+  mpcore: ^0.1
+  xxcore: ^0.1
+  sram: ^0.1
+  mbox: ^0.1
+  uart: ^0.1
+  ainfo: ^0.1
+instances:
+- name: cpu_rv
+  of: rvcore
+  with:
+    mul: true
+    amo: true
+    smode: true
+    mmu: true
+- name: sram0
+  of: sram
+  with:
+    words: 1024
+  addr: 2147483648
+- name: ipc0
+  of: mbox
+  with:
+    harts: 5
+    locks: 32
+    spinlock: true
+  addr: 268472320
+- name: uart0
+  of: uart
+  addr: 268439552
+- name: ainfo0
+  of: ainfo
+  addr: 268443648
+noc:
+  coherent: true
+  sink_drain: true
+  vc_classes:
+    req: 0
+    probe: 1
+    grant: 2
+    finish: 3
+layer: L6
+mode: waist
+sched:
+  sigma:
+    ctrl:
+      req_to_rdy: false
+      req_to_rsp: false
+      rdy_to_req: false
+      rsp_to_req: false
+exports:
+- cpu_rv.imsic
+- cpu_rv.irq
+- cpu_rv.pins
+- uart0.pins

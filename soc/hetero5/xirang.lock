@@ -1,0 +1,125 @@
+xirang-lock: 1
+top: soc-hetero5
+packages:
+- name: aacore
+  version: 0.1.0
+  kind: ip
+  source:
+    path: aacore
+  digest: sha256:2bfca911664278e53d3d5144dba41048
+  rtl_order:
+  - rtl/AaCoreChisel.sv
+  - rtl/AaCoreTile.sv
+  - rtl/AaIsaPipeline.sv
+  - rtl/aacore_top.sv
+- name: ainfo
+  version: 0.1.0
+  kind: ip
+  source:
+    path: ainfo
+  digest: sha256:e0b9e94c2ac24fc8d5ee1bef031870cb
+- name: amba
+  version: 0.1.0
+  kind: library
+  source:
+    path: amba
+  digest: sha256:16540b521884c131b75f7a65e1502208
+- name: cohdir
+  version: 0.1.0
+  kind: library
+  source:
+    path: cohdir
+  digest: sha256:58134e6ab336f093200e475777890f74
+- name: lacore
+  version: 0.1.0
+  kind: ip
+  source:
+    path: lacore
+  digest: sha256:6730fbded636d6565cc308cab942403d
+  rtl_order:
+  - rtl/LaCoreChisel.sv
+  - rtl/LaCoreTile.sv
+  - rtl/LaIsaPipeline.sv
+  - rtl/lacore_top.sv
+- name: mbox
+  version: 0.1.0
+  kind: ip
+  source:
+    path: mbox
+  digest: sha256:0d9e1852b7ab59ad48a621aabfc0c813
+- name: mpcore
+  version: 0.1.0
+  kind: ip
+  source:
+    path: mpcore
+  digest: sha256:163b24dc3e1f3b02f27ce6f2b5da48cf
+  rtl_order:
+  - rtl/MpCoreChisel.sv
+  - rtl/MpCoreTile.sv
+  - rtl/MpIsaPipeline.sv
+  - rtl/mpcore_top.sv
+- name: noc
+  version: 0.1.0
+  kind: library
+  source:
+    path: noc
+  digest: sha256:2689ea00bf2f8dbe63469364988dc028
+- name: rvcore
+  version: 0.1.0
+  kind: ip
+  source:
+    path: rvcore
+  digest: sha256:6be7dd48e8cdac85f9d2ec1649a9926f
+- name: soc-hetero5
+  version: 0.1.0
+  kind: ip
+  source:
+    path: soc-hetero5
+  digest: sha256:71a94dcd3d3ba634edd40a6c8a0d4cb8
+- name: sram
+  version: 0.1.0
+  kind: ip
+  source:
+    path: sram
+  digest: sha256:eedec120e2c6295c305f137ed107cb3d
+- name: uart
+  version: 0.1.0
+  kind: ip
+  source:
+    path: uart
+  digest: sha256:dee2849d1137fe4255fc79bae9815987
+- name: xbar
+  version: 0.1.0
+  kind: library
+  source:
+    path: xbar
+  digest: sha256:d4ee037d1883fa0efcf356c8fb9e45e8
+- name: xrabi
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrabi
+  digest: sha256:c1e8aaf6ec9d8c7e1190acbae0ff51c5
+- name: xrchan
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrchan
+  digest: sha256:cdd8141d3b742930910e34c3bed75f11
+- name: xrmath
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrmath
+  digest: sha256:ec0bc7054eecb62fb8d7fe82c1101b10
+- name: xxcore
+  version: 0.1.0
+  kind: ip
+  source:
+    path: xxcore
+  digest: sha256:9aaa5e2e78a2f4ca4ad7df99317fda5b
+  rtl_order:
+  - rtl/XxCoreChisel.sv
+  - rtl/XxCoreTile.sv
+  - rtl/XxIsaPipeline.sv
+  - rtl/xxcore_top.sv
