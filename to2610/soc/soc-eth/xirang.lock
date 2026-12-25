@@ -1,0 +1,33 @@
+xirang-lock: 1
+top: soc-eth
+packages:
+- name: amba
+  version: 0.1.0
+  kind: library
+  source:
+    path: amba
+  digest: sha256:16540b521884c131b75f7a65e1502208
+- name: eth
+  version: 0.1.0
+  kind: ip
+  source:
+    path: eth
+  digest: sha256:368f0f0a954a9582295a6ad31025e41e
+- name: soc-eth
+  version: 0.1.0
+  kind: ip
+  source:
+    path: soc-eth
+  digest: sha256:32a4c3b5266c0cba0013dc4eb25fa780
+- name: xrabi
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrabi
+  digest: sha256:c1e8aaf6ec9d8c7e1190acbae0ff51c5
+- name: xrphy
+  version: 0.1.0
+  kind: library
+  source:
+    path: xrphy
+  digest: sha256:ebc4e737d934ddec5f1775f8916cf083

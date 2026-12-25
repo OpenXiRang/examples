@@ -67,7 +67,7 @@ instances:
     crc: true
   addr: 0x7000
 - name: i2s0
-  of: i2s
+  of: audio
   with:
     rx: true
   addr: 0x8000

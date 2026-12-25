@@ -12,7 +12,7 @@ identity:
 bus: apb4
 instances:
 - name: emac0
-  of: emac
+  of: eth
   with:
     # 帧缓冲区是触发器搭的，每个字都要钱。收发各 132 字、528 字节，主机的 MTU 设 498
     bufWords: 264
