@@ -25,3 +25,5 @@ members:
 - soc/edge
 - soc/flagship
 - soc/hetero5
+- to2610/soc/soc-eth
+- to2610/soc/soc-io

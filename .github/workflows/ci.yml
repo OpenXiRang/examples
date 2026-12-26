@@ -88,14 +88,25 @@ jobs:
               if not dst.exists():
                   dst.symlink_to(src)
           PY
-      - name: Audit org DAG and lint/solve all 25 assemblies
+      - name: Audit org DAG and lint/solve all 27 L6 assemblies
         run: |
           set -euo pipefail
           for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
           export PYTHONPATH
           python3 -m xirang.cli -p /tmp/ws_org audit --org
+          mapfile -t PKGS < <(python3 - "$GITHUB_WORKSPACE" <<'PY'
+          import pathlib, sys, yaml
+          ex = pathlib.Path(sys.argv[1])
+          names = [
+              yaml.safe_load((ex / m / "ip.yaml").read_text(encoding="utf-8"))["name"]
+              for m in yaml.safe_load((ex / "workspace.yaml").read_text(encoding="utf-8"))["members"]
+          ]
+          assert len(names) == 27, f"Expected 27 L6 assemblies, got {len(names)}"
+          print("\n".join(names))
+          PY
+          )
           cd /tmp/ws_ex
-          for pkg in soc-mcu soc-amp soc-mpu soc-smp soc-noc soc-router soc-switch soc-iot soc-edge soc_flagship soc-hetero5 to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
+          for pkg in "${PKGS[@]}"; do
             python3 -m xirang.cli lint "$pkg"
             python3 -m xirang.cli solve "$pkg"
           done
