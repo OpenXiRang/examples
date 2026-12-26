@@ -62,7 +62,7 @@ jobs:
               dst = ws_org / name
               if not dst.exists():
                   dst.symlink_to(src)
-          queue = list(ex_members) + (["pdkics55"] if "pdkics55" in pkg_info else [])
+          queue = list(ex_members) + [t for t in ("pdkics55", "simbehav") if t in pkg_info]
           closure, closure_repos = set(), set()
           while queue:
               cur = queue.pop()
@@ -203,7 +203,7 @@ jobs:
               d = yaml.safe_load((src / "ip.yaml").read_text())
               (ws_ex / d["name"]).symlink_to(src)
               pkg_info[d["name"]] = {"repo": "examples", "_src": src}
-          queue = ["${{ matrix.pkg }}", "pdkics55"]
+          queue = ["${{ matrix.pkg }}", "pdkics55", "simbehav"]
           closure, repos = set(), set()
           cloned = pathlib.Path("/tmp/xr_repos")
           cloned.mkdir(parents=True, exist_ok=True)
