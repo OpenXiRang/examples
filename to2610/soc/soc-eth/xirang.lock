@@ -24,10 +24,10 @@ packages:
   kind: library
   source:
     path: xrabi
-  digest: sha256:c1e8aaf6ec9d8c7e1190acbae0ff51c5
+  digest: sha256:7f77a77cd21c0b97cb874834ca288bb1
 - name: xrphy
   version: 0.1.0
   kind: library
   source:
     path: xrphy
-  digest: sha256:ebc4e737d934ddec5f1775f8916cf083
+  digest: sha256:df25d8ab3a7f9204abafc3549328837d
