@@ -36,7 +36,7 @@ packages:
   kind: ip
   source:
     path: rvcore
-  digest: sha256:6be7dd48e8cdac85f9d2ec1649a9926f
+  digest: sha256:2a229cb1780e219ebee63e594517e18e
 - name: soc-mpu
   version: 0.1.0
   kind: ip
@@ -72,7 +72,7 @@ packages:
   kind: library
   source:
     path: xrabi
-  digest: sha256:7f77a77cd21c0b97cb874834ca288bb1
+  digest: sha256:8164810ab324a1de7572e8cecdeb36a6
 - name: xrchan
   version: 0.1.0
   kind: library

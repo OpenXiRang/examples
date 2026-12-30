@@ -6,10 +6,11 @@ packages:
   kind: ip
   source:
     path: aacore
-  digest: sha256:2bfca911664278e53d3d5144dba41048
+  digest: sha256:a9efc3b53889e950ce2509f1248f117f
   rtl_order:
   - rtl/AaCoreChisel.sv
   - rtl/AaCoreTile.sv
+  - rtl/AaElevateWrap.sv
   - rtl/AaIsaPipeline.sv
   - rtl/aacore_top.sv
 - name: ainfo
@@ -35,10 +36,11 @@ packages:
   kind: ip
   source:
     path: lacore
-  digest: sha256:6730fbded636d6565cc308cab942403d
+  digest: sha256:0d90e9faf808f660a6b6d750a45ccb37
   rtl_order:
   - rtl/LaCoreChisel.sv
   - rtl/LaCoreTile.sv
+  - rtl/LaElevateWrap.sv
   - rtl/LaIsaPipeline.sv
   - rtl/lacore_top.sv
 - name: mbox
@@ -52,10 +54,11 @@ packages:
   kind: ip
   source:
     path: mpcore
-  digest: sha256:163b24dc3e1f3b02f27ce6f2b5da48cf
+  digest: sha256:0ca4010d0797d7734035d46663b834d5
   rtl_order:
   - rtl/MpCoreChisel.sv
   - rtl/MpCoreTile.sv
+  - rtl/MpElevateWrap.sv
   - rtl/MpIsaPipeline.sv
   - rtl/mpcore_top.sv
 - name: noc
@@ -69,7 +72,7 @@ packages:
   kind: ip
   source:
     path: rvcore
-  digest: sha256:6be7dd48e8cdac85f9d2ec1649a9926f
+  digest: sha256:2a229cb1780e219ebee63e594517e18e
 - name: soc-hetero5
   version: 0.1.0
   kind: ip
@@ -99,7 +102,7 @@ packages:
   kind: library
   source:
     path: xrabi
-  digest: sha256:7f77a77cd21c0b97cb874834ca288bb1
+  digest: sha256:8164810ab324a1de7572e8cecdeb36a6
 - name: xrchan
   version: 0.1.0
   kind: library
@@ -117,9 +120,10 @@ packages:
   kind: ip
   source:
     path: xxcore
-  digest: sha256:9aaa5e2e78a2f4ca4ad7df99317fda5b
+  digest: sha256:9bc2b4ba9902421473847b54b38e4040
   rtl_order:
   - rtl/XxCoreChisel.sv
   - rtl/XxCoreTile.sv
+  - rtl/XxElevateWrap.sv
   - rtl/XxIsaPipeline.sv
   - rtl/xxcore_top.sv
