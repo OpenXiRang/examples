@@ -48,7 +48,7 @@ packages:
   kind: ip
   source:
     path: rvcore
-  digest: sha256:2a229cb1780e219ebee63e594517e18e
+  digest: sha256:31c94bcf812bd6867e362e22880c4e61
 - name: soc-mcu
   version: 0.1.0
   kind: ip
