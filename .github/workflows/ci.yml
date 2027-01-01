@@ -91,7 +91,7 @@ jobs:
       - name: Audit org DAG and lint/solve all 27 L6 assemblies
         run: |
           set -euo pipefail
-          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
+          PYTHONPATH="/tmp/xirang/src${PYTHONPATH:+:$PYTHONPATH}"
           export PYTHONPATH
           python3 -m xirang.cli -p /tmp/ws_org audit --org
           mapfile -t PKGS < <(python3 - "$GITHUB_WORKSPACE" <<'PY'
@@ -231,7 +231,7 @@ jobs:
                       queue.append(inst["of"])
           PY
           export PATH="$HOME/bsc-install/bin:$PATH:$HOME/tools/oss-cad-suite/bin"
-          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
+          PYTHONPATH="/tmp/xirang/src${PYTHONPATH:+:$PYTHONPATH}"
           export PYTHONPATH
           cd /tmp/ws_ex
           python3 -m xirang.cli test "${{ matrix.pkg }}" ${{ matrix.point }} -o "/tmp/mx/${{ matrix.pkg }}"

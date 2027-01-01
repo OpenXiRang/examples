@@ -75,7 +75,7 @@ jobs:
               if not (ws_ex / name).exists():
                   (ws_ex / name).symlink_to(src)
           PY
-          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
+          PYTHONPATH="/tmp/xirang/src${PYTHONPATH:+:$PYTHONPATH}"
           export PYTHONPATH
           cd /tmp/ws_ex
           for pkg in to2610-amp to2610-gpu to2610-kvc to2610-noc to2610-npu to2610-router to2610-rvv to2610-smp to2610-smt to2610-soc to2610-switch to2610-u2s to2610-whisper to2610-yolo26n; do
@@ -175,7 +175,7 @@ jobs:
                       queue.append(inst["of"])
           PY
           export PATH="$HOME/bsc-install/bin:$PATH:$HOME/tools/oss-cad-suite/bin"
-          for p in /tmp/xirang/packages/*/src; do PYTHONPATH="$p${PYTHONPATH:+:$PYTHONPATH}"; done
+          PYTHONPATH="/tmp/xirang/src${PYTHONPATH:+:$PYTHONPATH}"
           export PYTHONPATH
           cd /tmp/ws_ex
           python3 -m xirang.cli test "${{ matrix.target }}" -o "/tmp/hx/${{ matrix.target }}"
